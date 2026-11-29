@@ -66,28 +66,30 @@ if (!is_array($skills)) {
 }
 $skills_text = implode(', ', $skills);
 
-if (!empty($errors)){
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Please enter a valid email address.';
-    }
+}
 
-    $date = DateTime::createFromFormat('!Y-m-d', $dob);
-    if (!$date || $date->format('Y-m-d') !== $dob) {
-        $errors[] = 'Please enter a valid date of birth.';
-    }
+$date = DateTime::createFromFormat('!Y-m-d', $dob);
+if (!$date || $date->format('Y-m-d') !== $dob) {
+    $errors[] = 'Please enter a valid date of birth.';
+}
 
-    $allowed_genders = ['Male', 'Female', 'non-binary', 'Prefer not to say'];
-    if (!in_array($gender, $allowed_genders, true)) {
-        $errors[] = 'Please select a valid gender option.';
-    }
+$allowed_genders = ['Male', 'Female', 'non-binary', 'Prefer not to say'];
+if (!in_array($gender, $allowed_genders, true)) {
+    $errors[] = 'Please select a valid gender option.';
+}
 
-    if ($address === '') {
-        $errors[] = 'Street address is required.';
-    }
+if ($address === '') {
+    $errors[] = 'Street address is required.';
+}
 
-    if ($suburb === '') {
-        $errors[] = 'Suburb is required.';
-    }
+if ($suburb === '') {
+    $errors[] = 'Suburb is required.';
+}
+
+if (!empty($errors)){
+
     echo '<h1>Please fix these issues</h1>';
     echo '<ul>';
 
