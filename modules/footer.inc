@@ -24,7 +24,6 @@
           <ul>
             <li><a href="https://nextgentechx.atlassian.net/jira/software/projects/NEX/summary" target="_blank" rel="noopener noreferrer">Jira Project Board</a></li>
             <li><a href="https://github.com/vupaswin/NexEdu-Project" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://vupaswin.github.io/NexEdu-Project/" target="_blank" rel="noopener noreferrer">Live Site (GitHub Pages)</a></li>
             <li><a href="mailto:careers@nexedu.edu.vn">careers@nexedu.edu.vn</a></li>
           </ul>
         </div>
