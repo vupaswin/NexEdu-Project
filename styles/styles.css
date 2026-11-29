@@ -315,7 +315,7 @@ header nav ul a.nav-auth-logout:hover {
   margin-bottom: 8px;
 }
 
-.student-id {
+.student_id {
   font-family: "Courier New", monospace;
   border-color: #004b99;
 }
