@@ -37,9 +37,9 @@ if (!array_key_exists($location, $location_map)) {
   <!--MAIN CONTENT AREA (WITH FLOATED ASIDE ELEMENT)-->
   <main id="main-content" class="container">
 
-    <!-- Careers Header Banner -->
-    <div class="section-header">
-    <section>
+  
+<!-- NEX-120 (AC3): Clean section wrapper without redundant nested div/section -->
+    <section class="section-header">
       <h1>Careers at NexEdu Technologies</h1>
       <p>
         Join our team of developers and designers building accessible educational platforms. We offer competitive salaries, flexible hybrid work, and continuous learning opportunities.
@@ -92,9 +92,9 @@ if (!array_key_exists($location, $location_map)) {
 
       <!-- RUBRIC REQUIREMENT: <aside> floated right, 25% width, margin, padding, border -->
       <aside>
-        <h3 id="sidebar-title">Hiring Process &amp; Info</h3>
+        <h2 id="sidebar-title">Hiring Process &amp; Info</h2>
 
-        <h4>Recruitment Process</h4>
+        <h3>Recruitment Process</h3>
         <ul>
           <li><strong>Stage 1:</strong> Initial Interview (30 mins)</li>
           <li><strong>Stage 2:</strong> Technical &amp; System Discussion</li>
@@ -103,7 +103,7 @@ if (!array_key_exists($location, $location_map)) {
           <li><strong>Stage 5:</strong> Job Offer &amp; Onboarding</li>
         </ul>
 
-        <h4>Perks &amp; Benefits</h4>
+        <h3>Perks &amp; Benefits</h3>
         <ul>
           <li>Flexible work options (Can Tho campus or remote)</li>
           <li>Annual learning budget for courses and books</li>
@@ -112,7 +112,7 @@ if (!array_key_exists($location, $location_map)) {
           <li>Team events and annual company retreat</li>
         </ul>
 
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <p>Have any questions about open positions or working with us?</p>
         <p>
           <strong>Email:</strong> <a href="mailto:careers@nexedu.edu.vn">careers@nexedu.edu.vn</a><br>
@@ -129,13 +129,17 @@ if (!array_key_exists($location, $location_map)) {
         // NEX-86: Include database configuration (establishes $conn)
         require_once("settings.php");
 
-        // NEX-89: Split semicolon-delimited strings into <li> elements for <ol> and <ul>
+        
+        // NEX-120 (AC1): Split newline or semicolon-delimited strings and strip list prefixes
         if (!function_exists('renderListItems')) {
             function renderListItems(string $text) {
-                $items = array_filter(array_map('trim', explode(";", $text)));
+                $raw_items = preg_split('/\r\n|\r|\n|;/', $text);
                 $html = "";
-                foreach ($items as $item) {
-                    $html .= "<li>" . htmlspecialchars($item, ENT_QUOTES, 'UTF-8') . "</li>\n";
+                foreach ($raw_items as $item) {
+                    $clean = preg_replace('/^(\d+\.\s*|-\s*)/', '', trim($item));
+                    if ($clean !== '') {
+                        $html .= "<li>" . htmlspecialchars($clean, ENT_QUOTES, 'UTF-8') . "</li>\n";
+                    }
                 }
                 return $html;
             }
@@ -278,7 +282,7 @@ if (!array_key_exists($location, $location_map)) {
 
     <!-- Inline CSS: One intentional inline style -->
     <div class="card" style="border-top: 4px solid #0071e3;">
-      <h4>Equal Opportunity Statement</h4>
+      <h2>Equal Opportunity Statement</h2>
       <p>
         NexEdu Technologies welcomes applications from all qualified candidates regardless of background. If you need any assistance during the interview process, feel free to reach out to us at <a href="mailto:careers@nexedu.edu.vn">careers@nexedu.edu.vn</a>.
       </p>
