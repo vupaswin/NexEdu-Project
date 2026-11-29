@@ -129,11 +129,12 @@ header nav {
 
 .brand {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 10px;
   font-family: Georgia, serif;
   font-size: 22px;
   font-weight: bold;
+  line-height: 1;
   color: #0f172a;
 }
 
