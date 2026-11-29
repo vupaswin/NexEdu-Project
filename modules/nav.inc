@@ -1,9 +1,9 @@
 <?php require_once(__DIR__ . '/active_page.inc'); ?>
     <nav>
-      <a href="index.php" class="brand">
+      <div class="brand">
         <img src="images/NexEdu-Logo-cut.png" alt="NexEdu logo" width="38" height="38">
-        NexEdu <span>Technologies</span>
-      </a>
+        <span class="brand-text">NexEdu <span class="brand-sep">|</span> <span class="brand-sub">Technologies</span></span>
+      </div>
 
       <ul>
         <li><a href="index.php" <?php echo is_active('index.php', $current_page); ?>>Home</a></li>
