@@ -282,7 +282,7 @@ header nav ul a.nav-auth-logout:hover {
 
 /* Small Tag Badge & Styled Student ID (about.html Rubric Requirement) */
 .badge,
-.student-id {
+.student_id {
   display: inline-block;
   padding: 4px 12px;
   background-color: #e0f2fe;
@@ -676,7 +676,7 @@ dd {
   margin-bottom: 10px;
 }
 
-blockquote {
+.blockquote {
   background-color: #f0f9ff;
   border-left: 4px solid #004b99;
   padding: 10px 14px;
@@ -691,6 +691,13 @@ dd.role {
 
 label .hint {
   color: #475569;
+}
+.role {
+  display: flex;
+  grid-template-columns: 1 fr 1fr;
+  gap: 24px;
+  color: #004b99;
+  margin-bottom: 12 px;
 }
 
 /* ==========================================================================
@@ -799,5 +806,12 @@ footer li {
 
   .jobs-main {
     width: 100%;
+  }
+}
+/* Responsive Layout for smaller screens */
+@media screen and (max-width: 600px) {
+  .role {
+    grid-template-columns: 1 fr;
+    gap: 8 px;
   }
 }
