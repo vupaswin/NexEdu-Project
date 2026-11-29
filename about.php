@@ -83,24 +83,33 @@ include ('modules/nav.inc');
               </span>
             </dt>
             <dd class = "role" >
-              <?php echo htmlspecialchars($member["part1_role"]); ?>
+              <span>
+                <?php echo htmlspecialchars($member["part1_role"]); ?>
+
+              </span>
+              <span>
+                <?php echo htmlspecialchars($member["part2_role"]); ?>
+              </span>
             </dd>
+              
             <dd>
               <strong>Part 1 Contributions:</strong>
               <?php echo htmlspecialchars($member["part1_work"]); ?>
             </dd>
-            <dd class = "role">
-              <?php echo htmlspecialchars($member["part2_role"]); ?>
-
-            </dd>
+            
             <dd>
               <strong>Part 2 Contributions:</strong>
               <?php echo htmlspecialchars($member["part2_work"]); ?>
             </dd>
-            <dd>
-              <blocquote>
-                <?php echo htmlspecialchars($member["quote"]); ?>
-              </blocquote>
+            <dd class="blockquote">
+              <blockquote>
+                
+                "<?php echo htmlspecialchars($member["quote"]); ?>"
+              </blockquote>
+              <p>
+                <strong>Vietnamese Translation:</strong>
+                <?php echo htmlspecialchars($member["quote_vi"]); ?>
+              </p>
             
             </dd>
           
@@ -131,30 +140,40 @@ include ('modules/nav.inc');
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">Anh Vu Pham</th>
-            <td>Master Layout &amp; System Architecture (index.html)</td>
-            <td>Vietnamese Black Coffee (Cà Phê Đen)</td>
-            <td>Dong Thap, Vietnam</td>
-          </tr>
-          <tr>
-            <th scope="row">Ho Kim Hoan Nguyen</th>
-            <td>Information Architecture &amp; Semantic Expert (jobs.html)</td>
-            <td>Sting &amp; play Minecraft </td>
-            <td>Can Tho, Vietnam</td>
-          </tr>
-          <tr>
-            <th scope="row">Nguyen Cao Minh Tat</th>
-            <td>Team Visuals &amp; Jira Scrum Master (about.html)</td>
-            <td>Masala Chai &amp; Roasted Pistachios</td>
-            <td>Can Tho, Vietnam</td>
-          </tr>
-          <tr>
-            <th scope="row">Anh Quan Nguyen</th>
-            <td>Form Logic &amp; Accessibility Lead (apply.html)</td>
-            <td>Vietnamese Black Coffee (Cà Phê Đen)</td>
-            <td>Dong Thap, Vietnam</td>
-          </tr>
+          <?php
+          if (mysqli_num_rows($result) > 0) {
+             mysqli_data_seek($result, 0);
+             while ($member = mysqli_fetch_assoc($result)) {
+          ?>
+             <tr>
+              <th scope ="row">
+                <?php echo htmlspecialchars($member["full_name"]); ?>
+              </th>
+
+              <td>
+                <?php echo htmlspecialchars($member["dream_role"]); ?>
+              </td>
+
+              <td>
+                <?php echo htmlspecialchars($member["coding_snack"]); ?>
+              </td>
+
+              <td>
+                <?php echo htmlspecialchars($member["hometown"]); ?>
+              </td>
+             </tr>
+              
+          <?php
+             }
+          } else {
+              echo '<tr>
+                      <td colspan="4">
+                        Error: No member found in the database.
+                      </td>
+                    </tr>';
+          }
+
+          ?>
         </tbody>
         <tfoot>
           <tr>
