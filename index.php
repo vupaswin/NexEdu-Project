@@ -104,6 +104,7 @@
         <p>Overview of team divisions, active technical stacks, open positions, and work arrangements.</p>
       </div>
 
+      <div class="table-wrap">
       <table>
         <caption>Table 1.1: NexEdu Technologies Departmental Allocation &amp; Technical Stacks</caption>
         <thead>
@@ -162,6 +163,7 @@
           </tr>
         </tfoot>
       </table>
+      </div>
 
       <!-- Inline CSS Requirement: One intentional inline style on index.html -->
       <div class="card" style="border-left: 5px solid #0071e3;">
