@@ -129,6 +129,7 @@ include ('modules/nav.inc');
       <h2>Team Perspectives &amp; Fun Facts</h2>
       <p>A glimpse into the diverse personalities, career goals, and cultural roots of our development team.</p>
 
+      <div class="table-wrap">
       <table>
         <caption>Table 2.1: NexEdu Core Development Team - Passions, Fuel &amp; Origins</caption>
         <thead>
@@ -183,6 +184,7 @@ include ('modules/nav.inc');
           </tr>
         </tfoot>
       </table>
+      </div>
     </section>
 
     <!-- Inline CSS Requirement: One intentional inline style on about.html -->

@@ -36,7 +36,7 @@ img {
 
 a {
   color: #004b99;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 a:hover {
@@ -812,8 +812,10 @@ footer li {
     flex-direction: column;
   }
 
+  .form-group,
   .manage-panel .form-group {
     flex: 1 1 auto;
+    width: 100%;
   }
 }
 
