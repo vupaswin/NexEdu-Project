@@ -1,6 +1,39 @@
 <?php include ("modules/header.inc");?>
 <?php include ("modules/nav.inc");?>
 
+<?php
+// NEX-113: Read and sanitize search/filter parameters from index.php or jobs.php
+$keyword = "";
+if (isset($_GET['keyword'])) {
+    $keyword = trim($_GET['keyword']);
+} elseif (isset($_GET['search'])) {
+    $keyword = trim($_GET['search']);
+}
+
+$category = isset($_GET['category']) ? trim($_GET['category']) : "";
+$location = isset($_GET['location']) ? trim($_GET['location']) : "";
+
+// Strict whitelist maps matching the <select> options in index.php
+$category_map = [
+    'engineering' => 'Engineering',
+    'design'      => 'Design',
+    'data'        => 'Data'
+];
+
+$location_map = [
+    'cantho' => 'Can Tho',
+    'hcmc'   => 'Ho Chi Minh',
+    'remote' => 'Remote'
+];
+
+if (!array_key_exists($category, $category_map)) {
+    $category = "";
+}
+if (!array_key_exists($location, $location_map)) {
+    $location = "";
+}
+?>
+
   <!--MAIN CONTENT AREA (WITH FLOATED ASIDE ELEMENT)-->
   <main id="main-content" class="container">
 
@@ -13,6 +46,46 @@
       </p>
     </section>
     </div>
+
+    <!-- NEX-113: Functional Job Search & Filter Bar -->
+    <section class="search-section" aria-label="Search open positions">
+      <form method="get" action="jobs.php" class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="keyword">Search Positions</label>
+            <input
+              type="search"
+              id="keyword"
+              name="keyword"
+              placeholder="e.g. Platform Engineer, UX Designer, ED101..."
+              value="<?php echo htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8'); ?>"
+            >
+          </div>
+          <div class="form-group">
+            <label for="category">Discipline</label>
+            <select id="category" name="category">
+              <option value="">All Disciplines</option>
+              <option value="engineering" <?php echo ($category === 'engineering') ? 'selected' : ''; ?>>Platform &amp; Infrastructure</option>
+              <option value="design" <?php echo ($category === 'design') ? 'selected' : ''; ?>>Accessibility &amp; UX Design</option>
+              <option value="data" <?php echo ($category === 'data') ? 'selected' : ''; ?>>Data &amp; Systems Architecture</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="location">Location Model</label>
+            <select id="location" name="location">
+              <option value="">All Locations</option>
+              <option value="cantho" <?php echo ($location === 'cantho') ? 'selected' : ''; ?>>Can Tho (HQ Campus)</option>
+              <option value="hcmc" <?php echo ($location === 'hcmc') ? 'selected' : ''; ?>>Ho Chi Minh City (Hybrid)</option>
+              <option value="remote" <?php echo ($location === 'remote') ? 'selected' : ''; ?>>Remote (Vietnam Wide)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn">Search Jobs</button>
+            <a href="jobs.php" class="btn btn-outline">Show All</a>
+          </div>
+        </div>
+      </form>
+    </section>
 
     <!-- Layout Container with Floated Aside & Clearfix -->
     <div class="clearfix">
@@ -46,114 +119,159 @@
           <strong>Working Hours:</strong> Mon – Fri, 8:30 AM – 5:30 PM ICT (UTC+7)
         </p>
       </aside>
+      <!-- NEX-90: Preserve 25% floated <aside> sidebar and clearfix container -->
 
-      <!-- Job Listings (Multiple <section> elements) -->
+      <!-- Job Listings (Dynamically loaded & filtered from MySQL) -->
       <section class="jobs-main">
         <h2>Current Open Positions</h2>
 
-        <!-- POSITION 1: SENIOR LEARNING PLATFORM ENGINEER (REF: ED101) -->
-        <article class="card">
-          <header>
-            <span class="badge">REF: ED101</span>
-            <span class="badge">Engineering &bull; Cloud Platform</span>
-            <span class="badge">Can Tho Campus / Hybrid</span>
-            <h3 id="role-ed101-title">Senior Learning Platform Engineer</h3>
-            <p>Reports directly to: <strong>Principal Cloud Architect</strong></p>
-            <p class="salary">Salary: $145,000 – $168,000 AUD (~2.3B – 2.7B VND/yr) + 11.5% Superannuation / Benefits</p>
-          </header>
+        <?php
+        // NEX-86: Include database configuration (establishes $conn)
+        require_once("settings.php");
 
-          <section>
-            <h4>Role Overview</h4>
-            <p>
-              As a Senior Learning Platform Engineer, you will build and maintain core services for our learning system, ensuring high performance and reliability for students and teachers.
+        // NEX-89: Split semicolon-delimited strings into <li> elements for <ol> and <ul>
+        if (!function_exists('renderListItems')) {
+            function renderListItems(string $text) {
+                $items = array_filter(array_map('trim', explode(";", $text)));
+                $html = "";
+                foreach ($items as $item) {
+                    $html .= "<li>" . htmlspecialchars($item, ENT_QUOTES, 'UTF-8') . "</li>\n";
+                }
+                return $html;
+            }
+        }
+
+        mysqli_set_charset($conn, "utf8mb4");
+
+        // NEX-113: Build parameterized SQL query from search/filter inputs
+        $where_clauses = [];
+        $param_types   = "";
+        $param_values  = [];
+
+        if ($keyword !== "") {
+            $like_kw         = "%" . $keyword . "%";
+            $where_clauses[] = "(job_title LIKE ? OR department LIKE ? OR job_ref LIKE ? OR overview LIKE ?)";
+            $param_types    .= "ssss";
+            $param_values[]  = $like_kw;
+            $param_values[]  = $like_kw;
+            $param_values[]  = $like_kw;
+            $param_values[]  = $like_kw;
+        }
+
+        if ($category !== "") {
+            $where_clauses[] = "department LIKE ?";
+            $param_types    .= "s";
+            $param_values[]  = "%" . $category_map[$category] . "%";
+        }
+
+        if ($location !== "") {
+            $where_clauses[] = "location LIKE ?";
+            $param_types    .= "s";
+            $param_values[]  = "%" . $location_map[$location] . "%";
+        }
+
+        $sql = "SELECT * FROM jobs";
+        if (!empty($where_clauses)) {
+            $sql .= " WHERE " . implode(" AND ", $where_clauses);
+        }
+        $sql .= " ORDER BY job_ref ASC";
+
+        $jobs = [];
+        $stmt = mysqli_prepare($conn, $sql);
+        if ($stmt) {
+            if ($param_types !== "") {
+                mysqli_stmt_bind_param($stmt, $param_types, ...$param_values);
+            }
+            if (mysqli_stmt_execute($stmt)) {
+                $result = mysqli_stmt_get_result($stmt);
+                while ($row = mysqli_fetch_assoc($result)) {
+                    $jobs[] = $row;
+                }
+                mysqli_free_result($result);
+            }
+            mysqli_stmt_close($stmt);
+        }
+        mysqli_close($conn);
+        ?>
+
+        <p class="manage-summary">
+          Showing <strong><?php echo count($jobs); ?></strong> open position(s)
+          <?php if ($keyword !== "" || $category !== "" || $location !== ""): ?>
+            &mdash; Active filters:
+            <?php if ($keyword !== ""): ?>
+              <span class="badge">Keyword: <?php echo htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8'); ?></span>
+            <?php endif; ?>
+            <?php if ($category !== ""): ?>
+              <span class="badge">Discipline: <?php echo htmlspecialchars($category_map[$category], ENT_QUOTES, 'UTF-8'); ?></span>
+            <?php endif; ?>
+            <?php if ($location !== ""): ?>
+              <span class="badge">Location: <?php echo htmlspecialchars($location_map[$location], ENT_QUOTES, 'UTF-8'); ?></span>
+            <?php endif; ?>
+          <?php endif; ?>
+        </p>
+
+        <?php if (!empty($jobs)): ?>
+          <?php foreach ($jobs as $job): ?>
+            <?php
+              $job_ref    = htmlspecialchars($job['job_ref'], ENT_QUOTES, 'UTF-8');
+              $job_title  = htmlspecialchars($job['job_title'], ENT_QUOTES, 'UTF-8');
+              $department = htmlspecialchars($job['department'], ENT_QUOTES, 'UTF-8');
+              $job_loc    = htmlspecialchars($job['location'], ENT_QUOTES, 'UTF-8');
+              $reports_to = htmlspecialchars($job['reports_to'], ENT_QUOTES, 'UTF-8');
+              $salary     = htmlspecialchars($job['salary'], ENT_QUOTES, 'UTF-8');
+              $overview   = htmlspecialchars($job['overview'], ENT_QUOTES, 'UTF-8');
+              $role_id    = "role-" . strtolower($job_ref) . "-title";
+            ?>
+            <!-- NEX-88: Semantic job card rendered dynamically -->
+            <article class="card">
+              <header>
+                <span class="badge">REF: <?php echo $job_ref; ?></span>
+                <span class="badge"><?php echo $department; ?></span>
+                <span class="badge"><?php echo $job_loc; ?></span>
+
+                <h3 id="<?php echo $role_id; ?>"><?php echo $job_title; ?></h3>
+                <p>Reports to: <strong><?php echo $reports_to; ?></strong></p>
+                <p class="salary">Salary: <?php echo $salary; ?></p>
+              </header>
+
+              <section>
+                <h4>Role Overview</h4>
+                <p><?php echo nl2br($overview); ?></p>
+              </section>
+
+              <!-- Ordered List (<ol>) for Key Responsibilities -->
+              <section>
+                <h4>Key Responsibilities</h4>
+                <ol>
+                  <?php echo renderListItems($job['responsibilities']); ?>
+                </ol>
+              </section>
+
+              <!-- Unordered List (<ul>) for Requirements -->
+              <section>
+                <h4>Candidate Requirements &amp; Qualifications</h4>
+                <h5>Essential Requirements:</h5>
+                <ul>
+                  <?php echo renderListItems($job['essential_reqs']); ?>
+                </ul>
+
+                <h5>Highly Desirable &amp; Preferable Qualifications:</h5>
+                <ul>
+                  <?php echo renderListItems($job['preferable_reqs']); ?>
+                </ul>
+              </section>
+
+              <a href="apply.php?job=<?php echo urlencode($job['job_ref']); ?>" class="btn">Apply for Position <?php echo $job_ref; ?></a>
+            </article>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <article class="card">
+            <p class="empty-state">
+              No open positions matched your search criteria.
+              <a href="jobs.php">View all open positions</a>.
             </p>
-          </section>
-
-          <!-- Ordered List (<ol>) for Key Responsibilities -->
-          <section>
-            <h4>Key Responsibilities</h4>
-            <ol>
-              <li>Develop backend web services using Golang, TypeScript, and Docker.</li>
-              <li>Optimize database performance using PostgreSQL and Redis.</li>
-              <li>Work with Frontend Developers to create REST and GraphQL APIs.</li>
-              <li>Set up automated testing and continuous deployment pipelines.</li>
-              <li>Monitor system health and troubleshoot operational issues.</li>
-            </ol>
-          </section>
-
-          <!-- Unordered List (<ul>) for Requirements -->
-          <section>
-            <h4>Candidate Requirements &amp; Qualifications</h4>
-            <h5>Essential Requirements:</h5>
-            <ul>
-              <li>Bachelor's degree in Computer Science, Software Engineering, or equivalent industry experience (5+ years).</li>
-              <li>Experience with backend development in Go, Node.js, or Java.</li>
-              <li>Good knowledge of SQL databases and REST APIs.</li>
-              <li>Familiarity with Git and basic Linux operational commands.</li>
-            </ul>
-
-            <h5>Highly Desirable &amp; Preferable Qualifications:</h5>
-            <ul>
-              <li>Previous experience working with EdTech applications or LMS.</li>
-              <li>Basic knowledge of cloud platforms like AWS or Google Cloud.</li>
-              <li>Familiarity with ISO 27001 compliance standards, GDPR, and Vietnamese personal data protection regulations (Decree 13/2023/ND-CP).</li>
-            </ul>
-          </section>
-
-          <a href="apply.html?job=ED101" class="btn">Apply for Position ED101</a>
-        </article>
-
-        <!-- POSITION 2: ACCESSIBILITY UX DESIGNER (REF: UX204) -->
-        <article class="card">
-          <header>
-            <span class="badge">REF: UX204</span>
-            <span class="badge">Design &amp; Product</span>
-            <span class="badge">Can Tho / Ho Chi Minh City</span>
-            <h3 id="role-ux204-title">Accessibility UX Designer</h3>
-            <p>Reports to: <strong>Design Team Lead</strong></p>
-            <p class="salary">Salary: $120,000 – $138,000 AUD (~1.9B – 2.2B VND/yr) + 11.5% Superannuation / Benefits</p>
-          </header>
-
-          <section>
-            <h4>Role Overview</h4>
-            <p>
-              We are looking for a UX Designer to help us build user-friendly and accessible interfaces for everyone, including users with disabilities.
-            </p>
-          </section>
-
-          <!-- Ordered List (<ol>) for Key Responsibilities -->
-          <section>
-            <h4>Key Responsibilities</h4>
-            <ol>
-              <li>Conduct user testing and interviews with various user groups.</li>
-              <li>Design wireframes, prototypes, and UI components in Figma.</li>
-              <li>Ensure web designs follow web accessibility guidelines (WCAG).</li>
-              <li>Collaborate closely with developers during implementation.</li>
-              <li>Share UX and accessibility best practices with the team.</li>
-            </ol>
-          </section>
-
-          <!-- Unordered List (<ul>) for Requirements -->
-          <section>
-            <h4>Candidate Requirements &amp; Qualifications</h4>
-            <h5>Essential Requirements:</h5>
-            <ul>
-              <li>3+ years of experience in UI/UX design for web applications.</li>
-              <li>Proficiency in Figma and wireframing tools.</li>
-              <li>Basic understanding of web accessibility standards (WCAG).</li>
-              <li>Strong communication and teamwork skills.</li>
-            </ul>
-
-            <h5>Highly Desirable &amp; Preferable Qualifications:</h5>
-            <ul>
-              <li>IAAP Certification (such as CPACC or WAS credential).</li>
-              <li>Fundamental working knowledge of semantic HTML5, modern CSS3 layout techniques, and browser rendering engines.</li>
-              <li>Experience conducting cognitive load and readability assessments for educational materials.</li>
-            </ul>
-          </section>
-
-          <a href="apply.html?job=UX204" class="btn">Apply for Position UX204</a>
-        </article>
+          </article>
+        <?php endif; ?>
 
       </section>
     </div>

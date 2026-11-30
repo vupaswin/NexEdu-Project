@@ -14,17 +14,20 @@ include('modules/nav.inc');
   <main id="main-content" class="container">
 
     <div class="section-header">
-      <span class="badge">Online Recruitment Intake</span>
       <h1>Candidate Application Form</h1>
       <p>
         Complete the following verified submission form to register your candidacy. All fields are mandatory except where explicitly indicated as optional.
       </p>
     </div>
 
+    <?php
+    $selected_job = isset($_GET['job']) ? htmlspecialchars(trim($_GET['job'])) : '';
+    ?>
+
     <!-- Changed to process_eoi.php -->
     <form method="post" action="process_eoi.php" class="card" novalidate>
 
-      <!-- FIELDSET 1: POSITION DETAILS -->
+    <!-- FIELDSET 1: POSITION DETAILS -->
       <fieldset>
         <legend>1. Position Requisition Details</legend>
         <div class="form-group">
@@ -36,11 +39,13 @@ include('modules/nav.inc');
             type="text"
             id="job_ref"
             name="job_ref"
+            value="<?php echo $selected_job; ?>"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
             value="<?= htmlspecialchars($jobRefPrefill, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="5"
             placeholder="e.g. ED101"
+            <?php if ($selected_job !== '') echo 'readonly'; ?>
             required
           >
         </div>
