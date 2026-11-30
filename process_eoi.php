@@ -64,7 +64,7 @@ $skills = $_POST['skills'] ?? [];
 if (!is_array($skills)) {
     $skills = [];
 }
-$skills_text = implode(', ', $skills);
+
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Please enter a valid email address.';
@@ -88,6 +88,34 @@ if ($suburb === '') {
     $errors[] = 'Suburb is required.';
 }
 
+$allowed_skills = [
+    'HTML5',
+    'CSS3 Grid/Flexbox',
+    'Accessibility/WCAG',
+    'UI/UX Research'
+];
+
+$skills = $_POST['skills'] ?? [];
+
+if (!is_array($skills)) {
+    $errors[] = 'Invalid skill selection.';
+    $skills = [];
+} else {
+    foreach ($skills as $skill) {
+        if (!is_string($skill) || !in_array($skill, $allowed_skills, true)) {
+            $errors[] = 'Invalid skill selection.';
+            $skills = [];
+            break;
+        }
+    }
+}
+
+$skills = array_values(array_unique($skills));
+
+if ($skills === []) {
+    $errors[] = 'Please select at least one skill.';
+}
+
 if (!empty($errors)){
 
     echo '<h1>Please fix these issues</h1>';
@@ -106,8 +134,8 @@ require_once ('settings.php');
 
 $sql = 'INSERT INTO eoi (
     job_ref, first_name, last_name, dob, gender, address, suburb, state,
-    postcode, email, phone, skills, other_skills
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+    postcode, email, phone, other_skills
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 
 $stmt=$conn -> prepare($sql);
 
@@ -116,7 +144,7 @@ if (!$stmt){
 }
 
 $stmt->bind_param(
-    'sssssssssssss',
+    'ssssssssssss',
     $job_ref,
     $first_name,
     $last_name,
@@ -128,7 +156,6 @@ $stmt->bind_param(
     $postcode,
     $email,
     $phone,
-    $skills_text,
     $other_skills
 );
 
@@ -154,7 +181,11 @@ foreach ($skills as $skill_name) {
     }
 
     $link_skill->bind_param('is', $eoi_number, $skill_name);
-    $link_skill->execute();
+        if (!$link_skill->execute() || $link_skill->affected_rows !== 1) {
+        $link_skill->close();
+        $stmt->close();
+        die('Could not save a selected skill.');
+}
 }
 
 $link_skill->close();
