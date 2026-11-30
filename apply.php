@@ -1,6 +1,14 @@
-<?php include ("modules/header.inc");?>
-<?php include ("modules/nav.inc");?>
+<?php
+$jobRefPrefill = '';
+$queryJob = $_GET['job'] ?? '';
 
+if (is_string($queryJob) && preg_match('/^[A-Z]{2}[0-9]{3}$/', $queryJob)) {
+    $jobRefPrefill = $queryJob;
+}
+
+include('modules/header.inc');
+include('modules/nav.inc');
+?>
 
   <!-- 2. MAIN CONTENT AREA (APPLICATION FORM) -->
   <main id="main-content" class="container">
@@ -14,7 +22,7 @@
     </div>
 
     <!-- Changed to process_eoi.php -->
-    <form method="post" action="/process_eoi.php" class="card" novalidate>
+    <form method="post" action="process_eoi.php" class="card" novalidate>
 
       <!-- FIELDSET 1: POSITION DETAILS -->
       <fieldset>
@@ -30,6 +38,7 @@
             name="job_ref"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
+            value="<?= htmlspecialchars($jobRefPrefill, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="5"
             placeholder="e.g. ED101"
             required
@@ -51,7 +60,7 @@
               id="first_name"
               name="first_name"
               maxlength="20"
-              pattern="[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]+"
+              pattern="(?=.*[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ])[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]{1,20}"
               title="Alphabet characters only (up to 20 characters)"
               placeholder="e.g. Alexander"
               required
@@ -67,7 +76,7 @@
               id="last_name"
               name="last_name"
               maxlength="20"
-              pattern="[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]+"
+              pattern="(?=.*[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ])[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]{1,20}"
               title="Alphabet characters only (up to 20 characters)"
               placeholder="e.g. Mercer"
               required
@@ -110,8 +119,8 @@
               type="tel"
               id="phone"
               name="phone"
-              pattern="(0[0-9]{8-12}|\+[0-9]{1-2}[0-9]{8-12})"
-              title="8 to 12 digits or spaces"
+              pattern="([0-9]{8,12})"
+              title="Enter 8 to 12 digits or spaces"
               placeholder="0412 345 678"
               required
             >
@@ -216,7 +225,7 @@
         <div class="form-group">
           <p><strong>Core Competency Checkbox Group *</strong> <span class="hint">(Select all that apply)</span></p>
           <label class="choice-label" for="skill_html5">
-            <input type="checkbox" id="skill_html5" name="skills[]" value="HTML5" checked required> HTML5 Semantic Architecture
+            <input type="checkbox" id="skill_html5" name="skills[]" value="HTML5"> HTML5 Semantic Architecture
           </label>
 
           <label class="choice-label" for="skill_css3">
@@ -258,7 +267,7 @@
     <div class="card" style="border-left: 4px solid #0071e3;">
       <h2>Secure Application Transmission</h2>
       <p>
-        Form data submitted through this portal is transmitted securely via HTTP POST directly to the verification endpoint (<code>https://mercury.swin.edu.au/it000000/formtest.php</code>) in accordance with recruitment intake guidelines.
+         The information you provide will be used to assess your application for the selected position. Your data is safe with us.
       </p>
     </div>
 

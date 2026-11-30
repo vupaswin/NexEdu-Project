@@ -138,6 +138,27 @@ if (!$stmt->execute()) {
 }
 
 $eoi_number = $conn->insert_id;
+
+$link_skill = $conn->prepare(
+    'INSERT INTO eoi_skills (EOInumber, skill_id)
+     SELECT ?, skill_id FROM skills WHERE skill_name = ?'
+);
+
+if (!$link_skill) {
+    die('Could not prepare skill links.');
+}
+
+foreach ($skills as $skill_name) {
+    if (!is_string($skill_name)) {
+        continue;
+    }
+
+    $link_skill->bind_param('is', $eoi_number, $skill_name);
+    $link_skill->execute();
+}
+
+$link_skill->close();
+
 $stmt->close();
 ?>
 <?php include('modules/header.inc'); ?>
