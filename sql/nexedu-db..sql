@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Nov 29, 2026 at 11:51 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Máy chủ: 127.0.0.1
+-- Thời gian đã tạo: Th10 30, 2026 lúc 12:54 PM
+-- Phiên bản máy phục vụ: 10.4.32-MariaDB
+-- Phiên bản PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `nexedu-db`
+-- Cơ sở dữ liệu: `nexedu-db`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `about`
+-- Cấu trúc bảng cho bảng `about`
 --
 
 CREATE TABLE `about` (
@@ -43,7 +43,7 @@ CREATE TABLE `about` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `about`
+-- Đang đổ dữ liệu cho bảng `about`
 --
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `part1_role`, `part1_work`, `part2_role`, `part2_work`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
@@ -55,7 +55,28 @@ INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `part1_role`, `part
 -- --------------------------------------------------------
 
 --
--- Table structure for table `eoi`
+-- Cấu trúc bảng cho bảng `departments`
+--
+
+CREATE TABLE `departments` (
+  `department_id` int(11) NOT NULL,
+  `department_name` varchar(100) NOT NULL,
+  `reports_to` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `departments`
+--
+
+INSERT INTO `departments` (`department_id`, `department_name`, `reports_to`) VALUES
+(1, 'Engineering • Cloud Platform \r\n', 'Principal Cloud Architect'),
+(2, 'Design & Product', 'Design Team Lead'),
+(3, 'AI & Data Science', 'Lead AI Architect');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `eoi`
 --
 
 CREATE TABLE `eoi` (
@@ -78,7 +99,7 @@ CREATE TABLE `eoi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `eoi`
+-- Đang đổ dữ liệu cho bảng `eoi`
 --
 
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `address`, `suburb`, `state`, `postcode`, `email`, `phone`, `skills`, `other_skills`, `status`, `eoi_date`) VALUES
@@ -89,38 +110,67 @@ INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `ge
 -- --------------------------------------------------------
 
 --
--- Table structure for table `jobs`
+-- Cấu trúc bảng cho bảng `eoi_skills`
+--
+
+CREATE TABLE `eoi_skills` (
+  `EOInumber` int(11) NOT NULL,
+  `skill_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `jobs`
 --
 
 CREATE TABLE `jobs` (
   `job_ref` varchar(5) NOT NULL,
   `job_title` varchar(100) NOT NULL,
-  `department` varchar(50) NOT NULL,
+  `department_id` int(11) NOT NULL,
   `location` varchar(50) NOT NULL,
-  `reports_to` varchar(100) NOT NULL,
   `salary` varchar(100) NOT NULL,
-  `overview` text NOT NULL,
-  `responsibilities` text NOT NULL,
-  `essential_reqs` text NOT NULL,
-  `preferable_reqs` text NOT NULL
+  `overview` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `jobs`
+-- Đang đổ dữ liệu cho bảng `jobs`
 --
 
-INSERT INTO `jobs` (`job_ref`, `job_title`, `department`, `location`, `reports_to`, `salary`, `overview`, `responsibilities`, `essential_reqs`, `preferable_reqs`) VALUES
-('J001', 'Junior Web Developer', 'Engineering', 'Can Tho, Vietnam', 'Lead Developer', '$600 - $800', 'Build and maintain responsive web applications using PHP and MySQL.', 'Develop backend logic, manage MySQL schemas, fix bugs.', 'Proficiency in PHP, MySQL, HTML/CSS.', 'Experience with Git and MVC frameworks.'),
-('J002', 'UI/UX Designer', 'Design', 'Ho Chi Minh, Vietnam', 'Product Manager', '$700 - $950', 'Design intuitive user experiences and interfaces for enterprise software.', 'Create wireframes, user flows, and high-fidelity mockups.', 'Strong portfolio in Figma and Adobe XD.', 'Basic frontend coding skills (HTML/CSS).'),
-('J003', 'Systems Administrator', 'IT Operations', 'Remote', 'CTO', '$900 - $1200', 'Manage server infrastructure, deployment pipelines, and database security.', 'Configure Apache/Nginx, manage backups, monitor server health.', 'Experience with Linux administration and networking.', 'AWS Certified SysOps Administrator.');
-INSERT INTO `jobs` (`job_ref`, `job_title`, `department`, `location`, `reports_to`, `salary`, `overview`, `responsibilities`, `essential_reqs`, `preferable_reqs`) VALUES
-('ED101', 'Senior Learning Platform Engineer', 'Engineering • Cloud Platform', 'Can Tho Campus / Hybrid', 'Principal Cloud Architect', '$145,000 – $168,000 AUD (~2.3B – 2.7B VND/yr) + 11.5% Superannuation / Benefits', 'As a Senior Learning Platform Engineer, you will build and maintain core services for our learning system, ensuring high performance and reliability for students and teachers.', '1. Develop backend web services using Golang, TypeScript, and Docker.\n2. Optimize database performance using PostgreSQL and Redis.\n3. Work with Frontend Developers to create REST and GraphQL APIs.\n4. Set up automated testing and continuous deployment pipelines.\n5. Monitor system health and troubleshoot operational issues.', '- Bachelor\'s degree in Computer Science, Software Engineering, or equivalent industry experience (5+ years).\n- Experience with backend development in Go, Node.js, or Java.\n- Good knowledge of SQL databases and REST APIs.\n- Familiarity with Git and basic Linux operational commands.', '- Previous experience working with EdTech applications or LMS.\n- Basic knowledge of cloud platforms like AWS or Google Cloud.\n- Familiarity with ISO 27001 compliance standards, GDPR, and Vietnamese personal data protection regulations (Decree 13/2023/ND-CP).'),
-('UX204', 'Accessibility UX Designer', 'Design & Product', 'Can Tho / Ho Chi Minh City', 'Design Team Lead', '$120,000 – $138,000 AUD (~1.9B – 2.2B VND/yr) + 11.5% Superannuation / Benefits', 'We are looking for a UX Designer to help us build user-friendly and accessible interfaces for everyone, including users with disabilities.', '1. Conduct user testing and interviews with various user groups.\n2. Design wireframes, prototypes, and UI components in Figma.\n3. Ensure web designs follow web accessibility guidelines (WCAG).\n4. Collaborate closely with developers during implementation.\n5. Share UX and accessibility best practices with the team.', '- 3+ years of experience in UI/UX design for web applications.\n- Proficiency in Figma and wireframing tools.\n- Basic understanding of web accessibility standards (WCAG).\n- Strong communication and teamwork skills.', '- IAAP Certification (such as CPACC or WAS credential).\n- Fundamental working knowledge of semantic HTML5, modern CSS3 layout techniques, and browser rendering engines.\n- Experience conducting cognitive load and readability assessments for educational materials.');
+INSERT INTO `jobs` (`job_ref`, `job_title`, `department_id`, `location`, `salary`, `overview`) VALUES
+('ED101', 'Senior Learning Platform Engineer', 1, 'Can Tho Campus / Hybrid', '35,000,000 - 45,000,000 VND/month', 'As a Senior Learning Platform Engineer, you will build and maintain core services for our learning system, ensuring high performance and reliability for students and teachers.'),
+('ML305', 'Machine Learning Engineer (Adaptive Learning)', 3, 'Ho Chi Minh City / Remote', '32,000,000 - 42,000,000 VND/month', 'Design and deploy AI recommendation and adaptive assessment models to personalize learning paths across NexEdu platforms.'),
+('UX204', 'Accessibility UX Designer', 2, 'Can Tho / Ho Chi Minh City', '22,000,000 - 30,000,000 VND/month', 'We are looking for a UX Designer to help us build user-friendly and accessible interfaces for everyone, including users with disabilities.');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Cấu trúc bảng cho bảng `job_requirements`
+--
+
+CREATE TABLE `job_requirements` (
+  `req_id` int(11) NOT NULL,
+  `job_ref` varchar(10) NOT NULL,
+  `req_type` enum('responsibility','essential','preferable') NOT NULL,
+  `sort_order` int(11) NOT NULL,
+  `description` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `skills`
+--
+
+CREATE TABLE `skills` (
+  `skill_id` int(11) NOT NULL,
+  `skill_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `users`
 --
 
 CREATE TABLE `users` (
@@ -132,62 +182,131 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Đang đổ dữ liệu cho bảng `users`
 --
 
 INSERT INTO `users` (`user_id`, `username`, `password`, `role`, `created_at`) VALUES
 (1, 'admin', '$2y$10$dQcak/AuWxNhqUDXS9IWCOridM.e0EKb4MCXlRKfp4ljkxOGoYwGq', 'manager', '2026-11-20 02:08:39');
 
 --
--- Indexes for dumped tables
+-- Chỉ mục cho các bảng đã đổ
 --
 
 --
--- Indexes for table `about`
+-- Chỉ mục cho bảng `about`
 --
 ALTER TABLE `about`
   ADD PRIMARY KEY (`member_id`);
 
 --
--- Indexes for table `eoi`
+-- Chỉ mục cho bảng `departments`
+--
+ALTER TABLE `departments`
+  ADD PRIMARY KEY (`department_id`);
+
+--
+-- Chỉ mục cho bảng `eoi`
 --
 ALTER TABLE `eoi`
   ADD PRIMARY KEY (`EOInumber`);
 
 --
--- Indexes for table `jobs`
+-- Chỉ mục cho bảng `eoi_skills`
 --
-ALTER TABLE `jobs`
-  ADD PRIMARY KEY (`job_ref`);
+ALTER TABLE `eoi_skills`
+  ADD PRIMARY KEY (`EOInumber`,`skill_id`),
+  ADD KEY `skill_id` (`skill_id`);
 
 --
--- Indexes for table `users`
+-- Chỉ mục cho bảng `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`job_ref`),
+  ADD KEY `department_id` (`department_id`);
+
+--
+-- Chỉ mục cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  ADD PRIMARY KEY (`req_id`),
+  ADD KEY `job_ref` (`job_ref`);
+
+--
+-- Chỉ mục cho bảng `skills`
+--
+ALTER TABLE `skills`
+  ADD PRIMARY KEY (`skill_id`),
+  ADD UNIQUE KEY `skill_name` (`skill_name`);
+
+--
+-- Chỉ mục cho bảng `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`user_id`),
   ADD UNIQUE KEY `username` (`username`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT cho các bảng đã đổ
 --
 
 --
--- AUTO_INCREMENT for table `about`
+-- AUTO_INCREMENT cho bảng `about`
 --
 ALTER TABLE `about`
   MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `eoi`
+-- AUTO_INCREMENT cho bảng `departments`
+--
+ALTER TABLE `departments`
+  MODIFY `department_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT cho bảng `eoi`
 --
 ALTER TABLE `eoi`
   MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  MODIFY `req_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `skills`
+--
+ALTER TABLE `skills`
+  MODIFY `skill_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- Các ràng buộc cho các bảng đã đổ
+--
+
+--
+-- Các ràng buộc cho bảng `eoi_skills`
+--
+ALTER TABLE `eoi_skills`
+  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
+  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
+
+--
+-- Các ràng buộc cho bảng `jobs`
+--
+ALTER TABLE `jobs`
+  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`);
+
+--
+-- Các ràng buộc cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
