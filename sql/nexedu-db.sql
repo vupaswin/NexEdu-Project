@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 20, 2026 lúc 02:22 AM
+-- Thời gian đã tạo: Th10 30, 2026 lúc 02:26 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.0.30
 
@@ -35,8 +35,43 @@ CREATE TABLE `about` (
   `part1_work` text NOT NULL,
   `part2_role` varchar(100) NOT NULL,
   `part2_work` text NOT NULL,
-  `quote` text NOT NULL
+  `quote` text NOT NULL,
+  `quote_vi` text DEFAULT NULL,
+  `dream_role` varchar(255) DEFAULT NULL,
+  `coding_snack` varchar(255) DEFAULT NULL,
+  `hometown` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `about`
+--
+
+INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `part1_role`, `part1_work`, `part2_role`, `part2_work`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
+(1, '106217835', 'Anh Vu Pham', 'Backend Developer', 'Implemented database connectivity, settings.php, and security guards.', 'Team Lead', 'Coordinated project architecture and sprint tracking on Jira.', 'This website is powered by coffee and existential dread.', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
+(4, '10691366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master', 'Developed about.html with nested lists, a team portrait under 300KB, and a table with hover effects.', 'Dynamic about & Contribution DB', 'Seed the about table with member information and load member profile dynamically into about.php', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
+(5, '106638368', 'Ho Kim Hoan Nguyen', 'Information Architecture & Semantic Expert', 'Developed jobs.html using semantic HTML5, headings, ordered and unordered lists, sections, and a right-aligned aside box. Reviewed HTML and CSS syntax', 'Dynamic Job Catalog Rendering', 'Assigned NEX-203: Load job information from MySQL into jobs.php, display job cards dynamically, and preserve the existing page layout', 'Bad days build better days.', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
+(6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accessibility Lead', 'Developed apply.html using Flexbox, HTML5 form validation, required fields, fieldsets, legends, input labels, and keyboard accessibility', 'EOI Processing & Server-Side Validation', 'Assigned NEX-201 and NEX-202: Create the eoi table when needed, block direct GET access to process_eoi.php, validate submitted form data, and save valid applications', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `departments`
+--
+
+CREATE TABLE `departments` (
+  `department_id` int(11) NOT NULL,
+  `department_name` varchar(100) NOT NULL,
+  `reports_to` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `departments`
+--
+
+INSERT INTO `departments` (`department_id`, `department_name`, `reports_to`) VALUES
+(1, 'Engineering • Cloud Platform \r\n', 'Principal Cloud Architect'),
+(2, 'Design & Product', 'Design Team Lead'),
+(3, 'AI & Data Science', 'Lead AI Architect');
 
 -- --------------------------------------------------------
 
@@ -57,10 +92,29 @@ CREATE TABLE `eoi` (
   `postcode` varchar(4) NOT NULL,
   `email` varchar(100) NOT NULL,
   `phone` varchar(15) NOT NULL,
-  `skills` varchar(255) NOT NULL,
   `other_skills` text DEFAULT NULL,
   `status` enum('New','Current','Final') DEFAULT 'New',
   `eoi_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `eoi`
+--
+
+INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `address`, `suburb`, `state`, `postcode`, `email`, `phone`, `other_skills`, `status`, `eoi_date`) VALUES
+(1, 'ED101', 'John', 'Doe', '2000-05-15', 'Male', '123 Nguyen Van Cu', 'Ninh Kieu', 'CT', '9000', 'john.doe@example.com', '0912345678', 'Quick learner and team player.', 'New', '2026-11-08 09:01:54'),
+(2, 'UX204', 'Jane', 'Smith', '1998-11-20', 'Female', '456 Le Loi', 'Binh Thuy', 'CT', '9001', 'jane.smith@example.com', '0987654321', 'Certified graphic designer.', 'Current', '2026-11-08 09:01:54'),
+(3, 'UX204', 'Alex', 'Johnson', '1995-03-10', 'Other', '789 Tran Hung Dao', 'Cai Rang', 'CT', '9002', 'alex.j@example.com', '0901122334', 'Experienced in server troubleshooting.', 'Final', '2026-11-08 09:01:54');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `eoi_skills`
+--
+
+CREATE TABLE `eoi_skills` (
+  `EOInumber` int(11) NOT NULL,
+  `skill_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -72,24 +126,88 @@ CREATE TABLE `eoi` (
 CREATE TABLE `jobs` (
   `job_ref` varchar(5) NOT NULL,
   `job_title` varchar(100) NOT NULL,
-  `department` varchar(50) NOT NULL,
+  `department_id` int(11) NOT NULL,
   `location` varchar(50) NOT NULL,
-  `reports_to` varchar(100) NOT NULL,
   `salary` varchar(100) NOT NULL,
-  `overview` text NOT NULL,
-  `responsibilities` text NOT NULL,
-  `essential_reqs` text NOT NULL,
-  `preferable_reqs` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `overview` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `jobs`
 --
 
-INSERT INTO `jobs` (`job_ref`, `job_title`, `department`, `location`, `reports_to`, `salary`, `overview`, `responsibilities`, `essential_reqs`, `preferable_reqs`) VALUES
-('ED101', 'Senior Learning Platform Engineer', 'Engineering • Cloud Platform', 'Can Tho Campus / Hybrid', 'Principal Cloud Architect', '$145,000 – $168,000 AUD (~2.3B – 2.7B VND/yr) + 11.5% Superannuation / Benefits', 'As a Senior Learning Platform Engineer, you will build and maintain core services for our learning system, ensuring high performance and reliability for students and teachers.', '1. Develop backend web services using Golang, TypeScript, and Docker.\n2. Optimize database performance using PostgreSQL and Redis.\n3. Work with Frontend Developers to create REST and GraphQL APIs.\n4. Set up automated testing and continuous deployment pipelines.\n5. Monitor system health and troubleshoot operational issues.', '- Bachelor\'s degree in Computer Science, Software Engineering, or equivalent industry experience (5+ years).\n- Experience with backend development in Go, Node.js, or Java.\n- Good knowledge of SQL databases and REST APIs.\n- Familiarity with Git and basic Linux operational commands.', '- Previous experience working with EdTech applications or LMS.\n- Basic knowledge of cloud platforms like AWS or Google Cloud.\n- Familiarity with ISO 27001 compliance standards, GDPR, and Vietnamese personal data protection regulations (Decree 13/2023/ND-CP).'),
-('UX204', 'Accessibility UX Designer', 'Design & Product', 'Can Tho / Ho Chi Minh City', 'Design Team Lead', '$120,000 – $138,000 AUD (~1.9B – 2.2B VND/yr) + 11.5% Superannuation / Benefits', 'We are looking for a UX Designer to help us build user-friendly and accessible interfaces for everyone, including users with disabilities.', '1. Conduct user testing and interviews with various user groups.\n2. Design wireframes, prototypes, and UI components in Figma.\n3. Ensure web designs follow web accessibility guidelines (WCAG).\n4. Collaborate closely with developers during implementation.\n5. Share UX and accessibility best practices with the team.', '- 3+ years of experience in UI/UX design for web applications.\n- Proficiency in Figma and wireframing tools.\n- Basic understanding of web accessibility standards (WCAG).\n- Strong communication and teamwork skills.', '- IAAP Certification (such as CPACC or WAS credential).\n- Fundamental working knowledge of semantic HTML5, modern CSS3 layout techniques, and browser rendering engines.\n- Experience conducting cognitive load and readability assessments for educational materials.'),
-('ML305', 'Machine Learning & Learning Analytics Engineer', 'AI & Data Science', 'Can Tho Campus / Hybrid', 'Lead AI Architect', '$115,000 – $135,000 AUD (~1.8B – 2.2B VND/yr) + 11.5% Superannuation / Benefits', 'As a Machine Learning & Learning Analytics Engineer, you will design adaptive recommendation models and student progress analytics to personalize digital education experiences across our platform.', '1. Build and fine-tune machine learning models to identify student learning gaps.\n2. Design ETL data pipelines to process anonymized learning interaction logs.\n3. Collaborate with backend engineers to deploy low-latency AI inference APIs.\n4. Evaluate model fairness, accuracy, and educational data privacy compliance.\n5. Monitor model drift and maintain automated retraining workflows.', '- Bachelor\'s degree in Computer Science, Artificial Intelligence, or Data Science.\n- Strong proficiency in Python, SQL, and ML frameworks (PyTorch or scikit-learn).\n- Solid experience with data preprocessing, feature engineering, and model evaluation.\n- Familiarity with Git, Docker, and RESTful API integration.', '- Previous experience developing NLP or educational recommender systems.\n- Hands-on experience with cloud ML services on AWS or Google Cloud.\n- Familiarity with ISO 27001 compliance standards and Vietnamese personal data protection regulations (Decree 13/2023/ND-CP).');
+INSERT INTO `jobs` (`job_ref`, `job_title`, `department_id`, `location`, `salary`, `overview`) VALUES
+('ED101', 'Senior Learning Platform Engineer', 1, 'Can Tho Campus / Hybrid', '35,000,000 - 45,000,000 VND/month', 'As a Senior Learning Platform Engineer, you will build and maintain core services for our learning system, ensuring high performance and reliability for students and teachers.'),
+('ML305', 'Machine Learning Engineer (Adaptive Learning)', 3, 'Ho Chi Minh City / Remote', '32,000,000 - 42,000,000 VND/month', 'Design and deploy AI recommendation and adaptive assessment models to personalize learning paths across NexEdu platforms.'),
+('UX204', 'Accessibility UX Designer', 2, 'Can Tho / Ho Chi Minh City', '22,000,000 - 30,000,000 VND/month', 'We are looking for a UX Designer to help us build user-friendly and accessible interfaces for everyone, including users with disabilities.');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `job_requirements`
+--
+
+CREATE TABLE `job_requirements` (
+  `req_id` int(11) NOT NULL,
+  `job_ref` varchar(10) NOT NULL,
+  `req_type` enum('responsibility','essential','preferable') NOT NULL,
+  `sort_order` int(11) NOT NULL,
+  `description` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `job_requirements`
+--
+
+INSERT INTO `job_requirements` (`req_id`, `job_ref`, `req_type`, `sort_order`, `description`) VALUES
+(1, 'ED101', 'responsibility', 1, 'Architect and maintain scalable RESTful APIs and backend microservices supporting real-time classroom delivery.'),
+(2, 'ED101', 'responsibility', 2, 'Optimize relational database schemas, indexing strategies, and high-concurrency queries for student analytics.'),
+(3, 'ED101', 'responsibility', 3, 'Implement automated CI/CD pipelines, container orchestration, and observability monitoring across cloud environments.'),
+(4, 'ED101', 'responsibility', 4, 'Collaborate with accessibility engineers to ensure server-rendered endpoints meet WCAG 2.1 AA compliance.'),
+(5, 'ED101', 'essential', 1, 'Bachelor\'s degree in Computer Science, Software Engineering, or equivalent practical experience.'),
+(6, 'ED101', 'essential', 2, '3+ years of production experience building backend services in PHP, Python, or Node.js with relational databases (MySQL/PostgreSQL).'),
+(7, 'ED101', 'essential', 3, 'Strong understanding of web security fundamentals (OWASP Top 10, prepared statements, authentication flows).'),
+(8, 'ED101', 'preferable', 1, 'Experience deploying workloads on AWS or GCP using Docker and Infrastructure-as-Code tools.'),
+(9, 'ED101', 'preferable', 2, 'Background in EdTech platforms or high-availability student assessment systems.'),
+(10, 'UX204', 'responsibility', 1, 'Design inclusive, WCAG 2.1 AA/AAA compliant user flows, wireframes, and interactive prototypes for web and mobile learners.'),
+(11, 'UX204', 'responsibility', 2, 'Conduct usability testing sessions with diverse student cohorts, including learners using screen readers and keyboard navigation.'),
+(12, 'UX204', 'responsibility', 3, 'Maintain and evolve the NexEdu semantic design system, color contrast tokens, and component documentation.'),
+(13, 'UX204', 'responsibility', 4, 'Partner closely with frontend developers during implementation to verify semantic HTML structure and ARIA landmarks.'),
+(14, 'UX204', 'essential', 1, 'Portfolio demonstrating end-to-end UX/UI product design with a strong focus on accessibility and responsive web interfaces.'),
+(15, 'UX204', 'essential', 2, 'Proficiency in Figma and working knowledge of semantic HTML5, CSS3, and assistive technologies (NVDA, VoiceOver).'),
+(16, 'UX204', 'essential', 3, '2+ years of experience designing user-centered digital products in agile cross-functional teams.'),
+(17, 'UX204', 'preferable', 1, 'Certification in web accessibility (IAAP CPACC or WAS) or formal training in inclusive design.'),
+(18, 'UX204', 'preferable', 2, 'Experience designing bilingual (Vietnamese/English) educational or enterprise interfaces.'),
+(19, 'ML305', 'responsibility', 1, 'Develop predictive models to identify at-risk students early and recommend personalized learning pathways.'),
+(20, 'ML305', 'responsibility', 2, 'Build reproducible ETL data pipelines and feature stores from anonymized LMS engagement logs.'),
+(21, 'ML305', 'responsibility', 3, 'Evaluate model fairness, calibration, and precision/recall trade-offs across imbalanced educational datasets.'),
+(22, 'ML305', 'responsibility', 4, 'Deploy low-latency inference endpoints and integrate analytics dashboards for academic advisors.'),
+(23, 'ML305', 'essential', 1, 'Degree in Computer Science, Artificial Intelligence, Data Science, or a related quantitative discipline.'),
+(24, 'ML305', 'essential', 2, 'Strong proficiency in Python, SQL, and machine learning frameworks (scikit-learn, PyTorch, or TensorFlow).'),
+(25, 'ML305', 'essential', 3, 'Solid foundation in statistical evaluation, class-imbalance handling, and data preprocessing.'),
+(26, 'ML305', 'preferable', 1, 'Experience with workflow orchestration tools (KNIME, Airflow) or MLOps model monitoring.'),
+(27, 'ML305', 'preferable', 2, 'Familiarity with explainable AI (SHAP/LIME) and privacy-preserving educational data mining.');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `skills`
+--
+
+CREATE TABLE `skills` (
+  `skill_id` int(11) NOT NULL,
+  `skill_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `skills`
+--
+
+INSERT INTO `skills` (`skill_id`, `skill_name`) VALUES
+(3, 'Accessibility/WCAG'),
+(2, 'CSS3 Grid/Flexbox'),
+(1, 'HTML5'),
+(4, 'UI/UX Research');
 
 -- --------------------------------------------------------
 
@@ -109,8 +227,8 @@ CREATE TABLE `users` (
 -- Đang đổ dữ liệu cho bảng `users`
 --
 
-INSERT INTO `users` (`username`, `password`, `role`) VALUES
-('admin', '$2y$10$dQcak/AuWxNhqUDXS9IWCOridM.e0EKb4MCXlRKfp4ljkxOGoYwGq', 'manager');
+INSERT INTO `users` (`user_id`, `username`, `password`, `role`, `created_at`) VALUES
+(1, 'admin', '$2y$10$dQcak/AuWxNhqUDXS9IWCOridM.e0EKb4MCXlRKfp4ljkxOGoYwGq', 'manager', '2026-11-20 02:08:39');
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -123,16 +241,44 @@ ALTER TABLE `about`
   ADD PRIMARY KEY (`member_id`);
 
 --
+-- Chỉ mục cho bảng `departments`
+--
+ALTER TABLE `departments`
+  ADD PRIMARY KEY (`department_id`);
+
+--
 -- Chỉ mục cho bảng `eoi`
 --
 ALTER TABLE `eoi`
   ADD PRIMARY KEY (`EOInumber`);
 
 --
+-- Chỉ mục cho bảng `eoi_skills`
+--
+ALTER TABLE `eoi_skills`
+  ADD PRIMARY KEY (`EOInumber`,`skill_id`),
+  ADD KEY `skill_id` (`skill_id`);
+
+--
 -- Chỉ mục cho bảng `jobs`
 --
 ALTER TABLE `jobs`
-  ADD PRIMARY KEY (`job_ref`);
+  ADD PRIMARY KEY (`job_ref`),
+  ADD KEY `department_id` (`department_id`);
+
+--
+-- Chỉ mục cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  ADD PRIMARY KEY (`req_id`),
+  ADD KEY `job_ref` (`job_ref`);
+
+--
+-- Chỉ mục cho bảng `skills`
+--
+ALTER TABLE `skills`
+  ADD PRIMARY KEY (`skill_id`),
+  ADD UNIQUE KEY `skill_name` (`skill_name`);
 
 --
 -- Chỉ mục cho bảng `users`
@@ -149,19 +295,60 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT cho bảng `about`
 --
 ALTER TABLE `about`
-  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT cho bảng `departments`
+--
+ALTER TABLE `departments`
+  MODIFY `department_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT cho bảng `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  MODIFY `req_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT cho bảng `skills`
+--
+ALTER TABLE `skills`
+  MODIFY `skill_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- Các ràng buộc cho các bảng đã đổ
+--
+
+--
+-- Các ràng buộc cho bảng `eoi_skills`
+--
+ALTER TABLE `eoi_skills`
+  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
+  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
+
+--
+-- Các ràng buộc cho bảng `jobs`
+--
+ALTER TABLE `jobs`
+  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`);
+
+--
+-- Các ràng buộc cho bảng `job_requirements`
+--
+ALTER TABLE `job_requirements`
+  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
