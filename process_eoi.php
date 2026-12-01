@@ -1,5 +1,12 @@
 <?php
+
 session_start();
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Location: apply.php');
+    exit;
+}
+
     function sanitizes(string $value): string
     {
         return htmlspecialchars(
@@ -54,9 +61,63 @@ if (!in_array($state, $allowed_states,true)){
 }
 
 $skills = $_POST['skills'] ?? [];
-$skills_text = implode(', ', $skills);
+if (!is_array($skills)) {
+    $skills = [];
+}
+
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'Please enter a valid email address.';
+}
+
+$date = DateTime::createFromFormat('!Y-m-d', $dob);
+if (!$date || $date->format('Y-m-d') !== $dob) {
+    $errors[] = 'Please enter a valid date of birth.';
+}
+
+$allowed_genders = ['Male', 'Female', 'non-binary', 'Prefer not to say'];
+if (!in_array($gender, $allowed_genders, true)) {
+    $errors[] = 'Please select a valid gender option.';
+}
+
+if ($address === '') {
+    $errors[] = 'Street address is required.';
+}
+
+if ($suburb === '') {
+    $errors[] = 'Suburb is required.';
+}
+
+$allowed_skills = [
+    'HTML5',
+    'CSS3 Grid/Flexbox',
+    'Accessibility/WCAG',
+    'UI/UX Research'
+];
+
+$skills = $_POST['skills'] ?? [];
+
+if (!is_array($skills)) {
+    $errors[] = 'Invalid skill selection.';
+    $skills = [];
+} else {
+    foreach ($skills as $skill) {
+        if (!is_string($skill) || !in_array($skill, $allowed_skills, true)) {
+            $errors[] = 'Invalid skill selection.';
+            $skills = [];
+            break;
+        }
+    }
+}
+
+$skills = array_values(array_unique($skills));
+
+if ($skills === []) {
+    $errors[] = 'Please select at least one skill.';
+}
 
 if (!empty($errors)){
+
     echo '<h1>Please fix these issues</h1>';
     echo '<ul>';
 
@@ -72,10 +133,9 @@ if (!empty($errors)){
 require_once ('settings.php');
 
 $sql = 'INSERT INTO eoi (
-    job_ref, first_name, last_name, dob, email, phone, gender,
-    address, suburb, state, postcode,
-    skill_html5, skill_css3, skill_wcag, skill_uiux, other_skills
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+    job_ref, first_name, last_name, dob, gender, address, suburb, state,
+    postcode, email, phone, other_skills
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 
 $stmt=$conn -> prepare($sql);
 
@@ -84,19 +144,18 @@ if (!$stmt){
 }
 
 $stmt->bind_param(
-    'sssssssssssss',
+    'ssssssssssss',
     $job_ref,
     $first_name,
     $last_name,
     $dob,
-    $email,
-    $phone,
     $gender,
     $address,
     $suburb,
     $state,
     $postcode,
-    $skills_text,
+    $email,
+    $phone,
     $other_skills
 );
 
@@ -106,17 +165,38 @@ if (!$stmt->execute()) {
 }
 
 $eoi_number = $conn->insert_id;
-$stmt->close();
 
+$link_skill = $conn->prepare(
+    'INSERT INTO eoi_skills (EOInumber, skill_id)
+     SELECT ?, skill_id FROM skills WHERE skill_name = ?'
+);
+
+if (!$link_skill) {
+    die('Could not prepare skill links.');
+}
+
+foreach ($skills as $skill_name) {
+    if (!is_string($skill_name)) {
+        continue;
+    }
+
+    $link_skill->bind_param('is', $eoi_number, $skill_name);
+        if (!$link_skill->execute() || $link_skill->affected_rows !== 1) {
+        $link_skill->close();
+        $stmt->close();
+        die('Could not save a selected skill.');
+}
+}
+
+$link_skill->close();
+
+$stmt->close();
 ?>
-<!doctype html>
-<html lang="en">
-<head><meta charset="UTF-8"><title>Application received</title></head>
-<body>
+<?php include('modules/header.inc'); ?>
+<?php include('modules/nav.inc'); ?>
     <main>
         <h1>Application received</h1>
         <p>Your EOI number is #<?= (int) $eoi_number ?>.</p>
         <p><a href="apply.php">Return to the application form</a></p>
     </main>
-</body>
-</html>
+<?php include('modules/footer.inc'); ?>
