@@ -1,6 +1,36 @@
 <?php 
 include 'settings.php';
-$sql = "SELECT * FROM about ORDER BY member_id ASC";
+
+$sql = "
+    SELECT
+        a.member_id,
+        a.student_id,
+        a.full_name,
+        a.quote,
+        a.quote_vi,
+        a.dream_role,
+        a.coding_snack,
+        a.hometown,
+
+        p1.role AS part1_role,
+        p1.work_description AS part1_work,
+
+        p2.role AS part2_role,
+        p2.work_description AS part2_work
+
+    FROM about AS a
+
+    LEFT JOIN member_contributions AS p1
+        ON a.member_id = p1.member_id
+        AND p1.project_part = 'Part 1'
+
+    LEFT JOIN member_contributions AS p2
+        ON a.member_id = p2.member_id
+        AND p2.project_part = 'Part 2'
+
+    ORDER BY a.member_id ASC
+";
+
 $result = mysqli_query($conn, $sql);
 if (!$result) {
   die("Cannot load members");
