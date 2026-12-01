@@ -83,9 +83,9 @@ include ('modules/nav.inc');
 
       <!-- Mandatory Rubric Feature: <figure> with <figcaption> (Under 300KB) -->
       <figure>
-        <img src="images/group studying.jpg" alt="Group photo of our four team members" width="840" height="440">
+        <img src="images/group_studying.jpg" alt="Group photo of our four team members" width="840" height="440">
         <figcaption>
-          Figure 1.1: NextGen Tech Project Team (Right to Left: Anh Quan Nguyen, Anh Vu Pham, Nguyen Cao Minh Tat, and Ho Kim Hoan Nguyen) collaborating at the Can Tho cafe. (High-res asset: 93.1 KB &lt; 300KB maximum threshold).
+          Figure 1.1: NextGen Tech Project Team (Right to Left: Anh Quan Nguyen, Anh Vu Pham, Nguyen Cao Minh Tat, and Ho Kim Hoan Nguyen) collaborating at the Can Tho cafe.
         </figcaption>
       </figure>
     </section>
@@ -159,6 +159,7 @@ include ('modules/nav.inc');
       <h2>Team Perspectives &amp; Fun Facts</h2>
       <p>A glimpse into the diverse personalities, career goals, and cultural roots of our development team.</p>
 
+      <div class="table-wrap">
       <table>
         <caption>Table 2.1: NexEdu Core Development Team - Passions, Fuel &amp; Origins</caption>
         <thead>
@@ -213,6 +214,7 @@ include ('modules/nav.inc');
           </tr>
         </tfoot>
       </table>
+      </div>
     </section>
 
     <!-- Inline CSS Requirement: One intentional inline style on about.html -->

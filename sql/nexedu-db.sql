@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 30, 2026 lúc 02:26 PM
+-- Thời gian đã tạo: Th10 30, 2026 lúc 06:16 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.0.30
 
@@ -271,6 +271,7 @@ ALTER TABLE `jobs`
 --
 ALTER TABLE `job_requirements`
   ADD PRIMARY KEY (`req_id`),
+  ADD UNIQUE KEY `uq_job_req_order` (`job_ref`,`req_type`,`sort_order`),
   ADD KEY `job_ref` (`job_ref`);
 
 --
