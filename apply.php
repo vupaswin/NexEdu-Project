@@ -184,19 +184,17 @@ include('modules/nav.inc');
 
           <div class="form-group">
             <label for="state">
-              State / Territory * <span class="hint">(Australian jurisdiction)</span>
+              province/ City Code * <span class="hint">(Australian jurisdiction)</span>
             </label>
-            <select id="state" name="state" required>
-              <option value="" disabled selected>Select State...</option>
-              <option value="VIC">VIC - Victoria</option>
-              <option value="NSW">NSW - New South Wales</option>
-              <option value="QLD">QLD - Queensland</option>
-              <option value="NT">NT - Northern Territory</option>
-              <option value="WA">WA - Western Australia</option>
-              <option value="SA">SA - South Australia</option>
-              <option value="TAS">TAS - Tasmania</option>
-              <option value="ACT">ACT - Australian Capital Territory</option>
-            </select>
+            <input
+              type="text"
+              id="state"
+              name="state"
+              maxlength="3"
+              pattern="[A-Z]{3}"
+              required
+              placeholder="e.g. CT, HCM, HN"
+            >
           </div>
 
           <div class="form-group">

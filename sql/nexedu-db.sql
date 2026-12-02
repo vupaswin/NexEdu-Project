@@ -102,9 +102,9 @@ CREATE TABLE `eoi` (
 --
 
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `address`, `suburb`, `state`, `postcode`, `email`, `phone`, `other_skills`, `status`, `eoi_date`) VALUES
-(1, 'ED101', 'John', 'Doe', '2000-05-15', 'Male', '123 Nguyen Van Cu', 'Ninh Kieu', 'VIC', '9000', 'john.doe@example.com', '0912345678', 'Quick learner and team player.', 'New', '2026-11-08 09:01:54'),
-(2, 'UX204', 'Jane', 'Smith', '1998-11-20', 'Female', '456 Le Loi', 'Binh Thuy', 'NSW', '9001', 'jane.smith@example.com', '0987654321', 'Certified graphic designer.', 'Current', '2026-11-08 09:01:54'),
-(3, 'UX204', 'Alex', 'Johnson', '1995-03-10', 'Other', '789 Tran Hung Dao', 'Cai Rang', 'WA', '9002', 'alex.j@example.com', '0901122334', 'Experienced in server troubleshooting.', 'Final', '2026-11-08 09:01:54');
+(1, 'ED101', 'John', 'Doe', '2000-05-15', 'Male', '123 Nguyen Van Cu', 'Ninh Kieu', 'CT', '9000', 'john.doe@example.com', '0912345678', 'Quick learner and team player.', 'New', '2026-11-08 09:01:54'),
+(2, 'UX204', 'Jane', 'Smith', '1998-11-20', 'Female', '456 Le Loi', 'Binh Thuy', 'CT', '9001', 'jane.smith@example.com', '0987654321', 'Certified graphic designer.', 'Current', '2026-11-08 09:01:54'),
+(3, 'UX204', 'Alex', 'Johnson', '1995-03-10', 'Other', '789 Tran Hung Dao', 'Cai Rang', 'CT', '9002', 'alex.j@example.com', '0901122334', 'Experienced in server troubleshooting.', 'Final', '2026-11-08 09:01:54');
 
 -- --------------------------------------------------------
 
