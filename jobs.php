@@ -2,7 +2,7 @@
 <?php include ("modules/nav.inc");?>
 
 <?php
-// NEX-113: Read and sanitize search/filter parameters from index.php or jobs.php
+// NEX-113 & NEX-137: Read and sanitize search/filter parameters from index.php or jobs.php
 $keyword = "";
 if (isset($_GET['keyword'])) {
     $keyword = trim($_GET['keyword']);
@@ -38,14 +38,12 @@ if (!array_key_exists($location, $location_map)) {
   <main id="main-content" class="container">
 
     <!-- Careers Header Banner -->
-    <div class="section-header">
-    <section>
+    <section class="section-header">
       <h1>Careers at NexEdu Technologies</h1>
       <p>
         Join our team of developers and designers building accessible educational platforms. We offer competitive salaries, flexible hybrid work, and continuous learning opportunities.
       </p>
     </section>
-    </div>
 
     <!-- NEX-113: Functional Job Search & Filter Bar -->
     <section class="search-section" aria-label="Search open positions">
@@ -92,9 +90,9 @@ if (!array_key_exists($location, $location_map)) {
 
       <!-- RUBRIC REQUIREMENT: <aside> floated right, 25% width, margin, padding, border -->
       <aside>
-        <h3 id="sidebar-title">Hiring Process &amp; Info</h3>
+        <h2 id="sidebar-title">Hiring Process &amp; Info</h2>
 
-        <h4>Recruitment Process</h4>
+        <h3>Recruitment Process</h3>
         <ul>
           <li><strong>Stage 1:</strong> Initial Interview (30 mins)</li>
           <li><strong>Stage 2:</strong> Technical &amp; System Discussion</li>
@@ -103,7 +101,7 @@ if (!array_key_exists($location, $location_map)) {
           <li><strong>Stage 5:</strong> Job Offer &amp; Onboarding</li>
         </ul>
 
-        <h4>Perks &amp; Benefits</h4>
+        <h3>Perks &amp; Benefits</h3>
         <ul>
           <li>Flexible work options (Can Tho campus or remote)</li>
           <li>Annual learning budget for courses and books</li>
@@ -112,7 +110,7 @@ if (!array_key_exists($location, $location_map)) {
           <li>Team events and annual company retreat</li>
         </ul>
 
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <p>Have any questions about open positions or working with us?</p>
         <p>
           <strong>Email:</strong> <a href="mailto:careers@nexedu.edu.vn">careers@nexedu.edu.vn</a><br>
@@ -121,7 +119,7 @@ if (!array_key_exists($location, $location_map)) {
       </aside>
       <!-- NEX-90: Preserve 25% floated <aside> sidebar and clearfix container -->
 
-      <!-- Job Listings (Dynamically loaded & filtered from MySQL) -->
+      <!-- Job Listings (Dynamically loaded & filtered from normalized 3NF MySQL schema) -->
       <section class="jobs-main">
         <h2>Current Open Positions</h2>
 
@@ -129,13 +127,15 @@ if (!array_key_exists($location, $location_map)) {
         // NEX-86: Include database configuration (establishes $conn)
         require_once("settings.php");
 
-        // NEX-89: Split semicolon-delimited strings into <li> elements for <ol> and <ul>
-        if (!function_exists('renderListItems')) {
-            function renderListItems(string $text) {
-                $items = array_filter(array_map('trim', explode(";", $text)));
+        // NEX-137: Render normalized job_requirements rows as clean HTML <li> elements
+        if (!function_exists('renderRequirementItems')) {
+            function renderRequirementItems(array $items): string {
                 $html = "";
                 foreach ($items as $item) {
-                    $html .= "<li>" . htmlspecialchars($item, ENT_QUOTES, 'UTF-8') . "</li>\n";
+                    $clean = preg_replace('/^(\d+\.\s*|-\s*)/', '', trim($item));
+                    if ($clean !== '') {
+                        $html .= "<li>" . htmlspecialchars($clean, ENT_QUOTES, 'UTF-8') . "</li>\n";
+                    }
                 }
                 return $html;
             }
@@ -143,14 +143,14 @@ if (!array_key_exists($location, $location_map)) {
 
         mysqli_set_charset($conn, "utf8mb4");
 
-        // NEX-113: Build parameterized SQL query from search/filter inputs
+        // NEX-113 & NEX-137: Build parameterized JOIN query across jobs and departments (3NF)
         $where_clauses = [];
         $param_types   = "";
         $param_values  = [];
 
         if ($keyword !== "") {
             $like_kw         = "%" . $keyword . "%";
-            $where_clauses[] = "(job_title LIKE ? OR department LIKE ? OR job_ref LIKE ? OR overview LIKE ?)";
+            $where_clauses[] = "(j.job_title LIKE ? OR d.department_name LIKE ? OR j.job_ref LIKE ? OR j.overview LIKE ?)";
             $param_types    .= "ssss";
             $param_values[]  = $like_kw;
             $param_values[]  = $like_kw;
@@ -159,22 +159,26 @@ if (!array_key_exists($location, $location_map)) {
         }
 
         if ($category !== "") {
-            $where_clauses[] = "department LIKE ?";
+            $where_clauses[] = "d.department_name LIKE ?";
             $param_types    .= "s";
             $param_values[]  = "%" . $category_map[$category] . "%";
         }
 
         if ($location !== "") {
-            $where_clauses[] = "location LIKE ?";
+            $where_clauses[] = "j.location LIKE ?";
             $param_types    .= "s";
             $param_values[]  = "%" . $location_map[$location] . "%";
         }
 
-        $sql = "SELECT * FROM jobs";
+        $sql = "SELECT j.job_ref, j.job_title, j.location, j.salary, j.overview,
+                       d.department_name AS department, d.reports_to
+                FROM jobs j
+                INNER JOIN departments d ON j.department_id = d.department_id";
+
         if (!empty($where_clauses)) {
             $sql .= " WHERE " . implode(" AND ", $where_clauses);
         }
-        $sql .= " ORDER BY job_ref ASC";
+        $sql .= " ORDER BY j.job_ref ASC";
 
         $jobs = [];
         $stmt = mysqli_prepare($conn, $sql);
@@ -185,12 +189,40 @@ if (!array_key_exists($location, $location_map)) {
             if (mysqli_stmt_execute($stmt)) {
                 $result = mysqli_stmt_get_result($stmt);
                 while ($row = mysqli_fetch_assoc($result)) {
-                    $jobs[] = $row;
+                    $row['responsibilities'] = [];
+                    $row['essential_reqs']   = [];
+                    $row['preferable_reqs']  = [];
+                    $jobs[$row['job_ref']]   = $row;
                 }
                 mysqli_free_result($result);
             }
             mysqli_stmt_close($stmt);
         }
+
+        // Fetch normalized requirements from job_requirements ordered by sort_order ASC
+        if (!empty($jobs)) {
+            $req_sql = "SELECT job_ref, req_type, description
+                        FROM job_requirements
+                        ORDER BY job_ref ASC, req_type ASC, sort_order ASC, req_id ASC";
+            $req_result = mysqli_query($conn, $req_sql);
+            if ($req_result) {
+                while ($req = mysqli_fetch_assoc($req_result)) {
+                    $ref = $req['job_ref'];
+                    if (!isset($jobs[$ref])) {
+                        continue;
+                    }
+                    if ($req['req_type'] === 'responsibility') {
+                        $jobs[$ref]['responsibilities'][] = $req['description'];
+                    } elseif ($req['req_type'] === 'essential') {
+                        $jobs[$ref]['essential_reqs'][] = $req['description'];
+                    } elseif ($req['req_type'] === 'preferable') {
+                        $jobs[$ref]['preferable_reqs'][] = $req['description'];
+                    }
+                }
+                mysqli_free_result($req_result);
+            }
+        }
+
         mysqli_close($conn);
         ?>
 
@@ -215,7 +247,7 @@ if (!array_key_exists($location, $location_map)) {
             <?php
               $job_ref    = htmlspecialchars($job['job_ref'], ENT_QUOTES, 'UTF-8');
               $job_title  = htmlspecialchars($job['job_title'], ENT_QUOTES, 'UTF-8');
-              $department = htmlspecialchars($job['department'], ENT_QUOTES, 'UTF-8');
+              $department = htmlspecialchars(trim($job['department']), ENT_QUOTES, 'UTF-8');
               $job_loc    = htmlspecialchars($job['location'], ENT_QUOTES, 'UTF-8');
               $reports_to = htmlspecialchars($job['reports_to'], ENT_QUOTES, 'UTF-8');
               $salary     = htmlspecialchars($job['salary'], ENT_QUOTES, 'UTF-8');
@@ -243,7 +275,7 @@ if (!array_key_exists($location, $location_map)) {
               <section>
                 <h4>Key Responsibilities</h4>
                 <ol>
-                  <?php echo renderListItems($job['responsibilities']); ?>
+                  <?php echo renderRequirementItems($job['responsibilities']); ?>
                 </ol>
               </section>
 
@@ -252,12 +284,12 @@ if (!array_key_exists($location, $location_map)) {
                 <h4>Candidate Requirements &amp; Qualifications</h4>
                 <h5>Essential Requirements:</h5>
                 <ul>
-                  <?php echo renderListItems($job['essential_reqs']); ?>
+                  <?php echo renderRequirementItems($job['essential_reqs']); ?>
                 </ul>
 
                 <h5>Highly Desirable &amp; Preferable Qualifications:</h5>
                 <ul>
-                  <?php echo renderListItems($job['preferable_reqs']); ?>
+                  <?php echo renderRequirementItems($job['preferable_reqs']); ?>
                 </ul>
               </section>
 
@@ -278,7 +310,7 @@ if (!array_key_exists($location, $location_map)) {
 
     <!-- Inline CSS: One intentional inline style -->
     <div class="card" style="border-top: 4px solid #0071e3;">
-      <h4>Equal Opportunity Statement</h4>
+      <h2>Equal Opportunity Statement</h2>
       <p>
         NexEdu Technologies welcomes applications from all qualified candidates regardless of background. If you need any assistance during the interview process, feel free to reach out to us at <a href="mailto:careers@nexedu.edu.vn">careers@nexedu.edu.vn</a>.
       </p>
