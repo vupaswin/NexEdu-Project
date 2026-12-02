@@ -102,17 +102,17 @@ include ('modules/nav.inc');
         while ($member = mysqli_fetch_assoc($result)) {
           ?>
 
-          <div class ="card">
+          <div class="card">
             <dt>
               <span>
                 <?php echo htmlspecialchars($member["full_name"]); ?>
 
               </span>
-              <span class = "student_id">
+              <span class="student_id">
                 ID: <?php echo htmlspecialchars($member["student_id"]); ?>
               </span>
             </dt>
-            <dd class = "role" >
+            <dd class="role">
               <span>
                 <?php echo htmlspecialchars($member["part1_role"]); ?>
 
