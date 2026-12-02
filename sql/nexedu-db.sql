@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 02, 2026 lúc 01:30 PM
--- Phiên bản máy phục vụ: 10.4.32-MariaDB
--- Phiên bản PHP: 8.0.30
+-- Host: 127.0.0.1
+-- Generation Time: Dec 02, 2026 at 01:48 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,23 +18,19 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Cơ sở dữ liệu: `nexedu-db`
+-- Database: `nexedu-db`
 --
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `about`
+-- Table structure for table `about`
 --
 
 CREATE TABLE `about` (
   `member_id` int(11) NOT NULL,
   `student_id` varchar(15) NOT NULL,
   `full_name` varchar(100) NOT NULL,
-  `part1_role` varchar(100) NOT NULL,
-  `part1_work` text NOT NULL,
-  `part2_role` varchar(100) NOT NULL,
-  `part2_work` text NOT NULL,
   `quote` text NOT NULL,
   `quote_vi` text DEFAULT NULL,
   `dream_role` varchar(255) DEFAULT NULL,
@@ -43,19 +39,19 @@ CREATE TABLE `about` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `about`
+-- Dumping data for table `about`
 --
 
-INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `part1_role`, `part1_work`, `part2_role`, `part2_work`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
-(1, '106217835', 'Anh Vu Pham', 'Backend Developer', 'Implemented database connectivity, settings.php, and security guards.', 'Team Lead', 'Coordinated project architecture and sprint tracking on Jira.', 'This website is powered by coffee and existential dread.', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
-(4, '10691366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master', 'Developed about.html with nested lists, a team portrait under 300KB, and a table with hover effects.', 'Dynamic about & Contribution DB', 'Seed the about table with member information and load member profile dynamically into about.php', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
-(5, '106638368', 'Ho Kim Hoan Nguyen', 'Information Architecture & Semantic Expert', 'Developed jobs.html using semantic HTML5, headings, ordered and unordered lists, sections, and a right-aligned aside box. Reviewed HTML and CSS syntax', 'Dynamic Job Catalog Rendering', 'Assigned NEX-203: Load job information from MySQL into jobs.php, display job cards dynamically, and preserve the existing page layout', 'Bad days build better days.', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
-(6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accessibility Lead', 'Developed apply.html using Flexbox, HTML5 form validation, required fields, fieldsets, legends, input labels, and keyboard accessibility', 'EOI Processing & Server-Side Validation', 'Assigned NEX-201 and NEX-202: Create the eoi table when needed, block direct GET access to process_eoi.php, validate submitted form data, and save valid applications', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
+INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
+(1, '106217835', 'Anh Vu Pham', 'This website is powered by coffee and existential dread.', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
+(4, '10691366', 'Nguyen Cao Minh Tat', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
+(5, '106638368', 'Ho Kim Hoan Nguyen', 'Bad days build better days.', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
+(6, '106913272', 'Anh Quan Nguyen', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `departments`
+-- Table structure for table `departments`
 --
 
 CREATE TABLE `departments` (
@@ -65,7 +61,7 @@ CREATE TABLE `departments` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `departments`
+-- Dumping data for table `departments`
 --
 
 INSERT INTO `departments` (`department_id`, `department_name`, `reports_to`) VALUES
@@ -76,7 +72,7 @@ INSERT INTO `departments` (`department_id`, `department_name`, `reports_to`) VAL
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `eoi`
+-- Table structure for table `eoi`
 --
 
 CREATE TABLE `eoi` (
@@ -98,7 +94,7 @@ CREATE TABLE `eoi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `eoi`
+-- Dumping data for table `eoi`
 --
 
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `address`, `suburb`, `state`, `postcode`, `email`, `phone`, `other_skills`, `status`, `eoi_date`) VALUES
@@ -109,7 +105,7 @@ INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `ge
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `eoi_skills`
+-- Table structure for table `eoi_skills`
 --
 
 CREATE TABLE `eoi_skills` (
@@ -120,7 +116,7 @@ CREATE TABLE `eoi_skills` (
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `jobs`
+-- Table structure for table `jobs`
 --
 
 CREATE TABLE `jobs` (
@@ -133,7 +129,7 @@ CREATE TABLE `jobs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `jobs`
+-- Dumping data for table `jobs`
 --
 
 INSERT INTO `jobs` (`job_ref`, `job_title`, `department_id`, `location`, `salary`, `overview`) VALUES
@@ -144,7 +140,7 @@ INSERT INTO `jobs` (`job_ref`, `job_title`, `department_id`, `location`, `salary
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `job_requirements`
+-- Table structure for table `job_requirements`
 --
 
 CREATE TABLE `job_requirements` (
@@ -156,7 +152,7 @@ CREATE TABLE `job_requirements` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `job_requirements`
+-- Dumping data for table `job_requirements`
 --
 
 INSERT INTO `job_requirements` (`req_id`, `job_ref`, `req_type`, `sort_order`, `description`) VALUES
@@ -191,7 +187,7 @@ INSERT INTO `job_requirements` (`req_id`, `job_ref`, `req_type`, `sort_order`, `
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `member_contributions`
+-- Table structure for table `member_contributions`
 --
 
 CREATE TABLE `member_contributions` (
@@ -203,7 +199,7 @@ CREATE TABLE `member_contributions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `member_contributions`
+-- Dumping data for table `member_contributions`
 --
 
 INSERT INTO `member_contributions` (`contribution_id`, `member_id`, `project_part`, `role`, `work_description`) VALUES
@@ -219,7 +215,7 @@ INSERT INTO `member_contributions` (`contribution_id`, `member_id`, `project_par
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `skills`
+-- Table structure for table `skills`
 --
 
 CREATE TABLE `skills` (
@@ -228,7 +224,7 @@ CREATE TABLE `skills` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `skills`
+-- Dumping data for table `skills`
 --
 
 INSERT INTO `skills` (`skill_id`, `skill_name`) VALUES
@@ -240,7 +236,7 @@ INSERT INTO `skills` (`skill_id`, `skill_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
@@ -252,50 +248,51 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `users`
+-- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`user_id`, `username`, `password`, `role`, `created_at`) VALUES
 (1, 'admin', '$2y$10$dQcak/AuWxNhqUDXS9IWCOridM.e0EKb4MCXlRKfp4ljkxOGoYwGq', 'manager', '2026-11-20 02:08:39');
 
 --
--- Chỉ mục cho các bảng đã đổ
+-- Indexes for dumped tables
 --
 
 --
--- Chỉ mục cho bảng `about`
+-- Indexes for table `about`
 --
 ALTER TABLE `about`
-  ADD PRIMARY KEY (`member_id`);
+  ADD PRIMARY KEY (`member_id`),
+  ADD UNIQUE KEY `up_about_student_id` (`student_id`);
 
 --
--- Chỉ mục cho bảng `departments`
+-- Indexes for table `departments`
 --
 ALTER TABLE `departments`
   ADD PRIMARY KEY (`department_id`);
 
 --
--- Chỉ mục cho bảng `eoi`
+-- Indexes for table `eoi`
 --
 ALTER TABLE `eoi`
   ADD PRIMARY KEY (`EOInumber`);
 
 --
--- Chỉ mục cho bảng `eoi_skills`
+-- Indexes for table `eoi_skills`
 --
 ALTER TABLE `eoi_skills`
   ADD PRIMARY KEY (`EOInumber`,`skill_id`),
   ADD KEY `skill_id` (`skill_id`);
 
 --
--- Chỉ mục cho bảng `jobs`
+-- Indexes for table `jobs`
 --
 ALTER TABLE `jobs`
   ADD PRIMARY KEY (`job_ref`),
   ADD KEY `department_id` (`department_id`);
 
 --
--- Chỉ mục cho bảng `job_requirements`
+-- Indexes for table `job_requirements`
 --
 ALTER TABLE `job_requirements`
   ADD PRIMARY KEY (`req_id`),
@@ -303,97 +300,97 @@ ALTER TABLE `job_requirements`
   ADD KEY `job_ref` (`job_ref`);
 
 --
--- Chỉ mục cho bảng `member_contributions`
+-- Indexes for table `member_contributions`
 --
 ALTER TABLE `member_contributions`
   ADD PRIMARY KEY (`contribution_id`),
   ADD UNIQUE KEY `uq_member_project_part` (`member_id`,`project_part`);
 
 --
--- Chỉ mục cho bảng `skills`
+-- Indexes for table `skills`
 --
 ALTER TABLE `skills`
   ADD PRIMARY KEY (`skill_id`),
   ADD UNIQUE KEY `skill_name` (`skill_name`);
 
 --
--- Chỉ mục cho bảng `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`user_id`),
   ADD UNIQUE KEY `username` (`username`);
 
 --
--- AUTO_INCREMENT cho các bảng đã đổ
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT cho bảng `about`
+-- AUTO_INCREMENT for table `about`
 --
 ALTER TABLE `about`
   MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT cho bảng `departments`
+-- AUTO_INCREMENT for table `departments`
 --
 ALTER TABLE `departments`
   MODIFY `department_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT cho bảng `eoi`
+-- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
   MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT cho bảng `job_requirements`
+-- AUTO_INCREMENT for table `job_requirements`
 --
 ALTER TABLE `job_requirements`
   MODIFY `req_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
--- AUTO_INCREMENT cho bảng `member_contributions`
+-- AUTO_INCREMENT for table `member_contributions`
 --
 ALTER TABLE `member_contributions`
-  MODIFY `contribution_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `contribution_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
--- AUTO_INCREMENT cho bảng `skills`
+-- AUTO_INCREMENT for table `skills`
 --
 ALTER TABLE `skills`
   MODIFY `skill_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- Các ràng buộc cho các bảng đã đổ
+-- Constraints for dumped tables
 --
 
 --
--- Các ràng buộc cho bảng `eoi_skills`
+-- Constraints for table `eoi_skills`
 --
 ALTER TABLE `eoi_skills`
   ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
   ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
 
 --
--- Các ràng buộc cho bảng `jobs`
+-- Constraints for table `jobs`
 --
 ALTER TABLE `jobs`
   ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`);
 
 --
--- Các ràng buộc cho bảng `job_requirements`
+-- Constraints for table `job_requirements`
 --
 ALTER TABLE `job_requirements`
   ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`);
 
 --
--- Các ràng buộc cho bảng `member_contributions`
+-- Constraints for table `member_contributions`
 --
 ALTER TABLE `member_contributions`
   ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`);
