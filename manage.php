@@ -106,32 +106,38 @@ $param_values  = [];
 
 // NEX-301 (Query 2): Filter by exact Job Reference (e.g. ED101)
 if ($filter_job_ref !== "") {
-    $where_clauses[] = "job_ref = ?";
+    $where_clauses[] = "e.job_ref = ?";
     $param_types    .= "s";
     $param_values[]  = $filter_job_ref;
 }
 
 // NEX-301 (Query 3): Filter by applicant first name and/or last name using LIKE
 if ($filter_first_name !== "") {
-    $where_clauses[] = "first_name LIKE ?";
+    $where_clauses[] = "e.first_name LIKE ?";
     $param_types    .= "s";
     $param_values[]  = "%" . $filter_first_name . "%";
 }
 
 if ($filter_last_name !== "") {
-    $where_clauses[] = "last_name LIKE ?";
+    $where_clauses[] = "e.last_name LIKE ?";
     $param_types    .= "s";
     $param_values[]  = "%" . $filter_last_name . "%";
 }
 
-// NEX-301 (Query 1) + NEX-303 (Query 6): Select EOIs ordered by whitelisted column
-$sql = "SELECT EOInumber, job_ref, first_name, last_name, dob, gender, address, suburb, state, postcode, email, phone, skills, other_skills, status, eoi_date FROM eoi";
+// NEX-301 (Query 1) + NEX-303 (Query 6): Select EOIs with normalized skills from eoi_skills & skills
+$sql = "SELECT e.EOInumber, e.job_ref, e.first_name, e.last_name, e.dob, e.gender,
+               e.address, e.suburb, e.state, e.postcode, e.email, e.phone,
+               COALESCE(GROUP_CONCAT(DISTINCT s.skill_name ORDER BY s.skill_name SEPARATOR ', '), '') AS skills,
+               e.other_skills, e.status, e.eoi_date
+        FROM eoi e
+        LEFT JOIN eoi_skills es ON e.EOInumber = es.EOInumber
+        LEFT JOIN skills s ON es.skill_id = s.skill_id";
 
 if (!empty($where_clauses)) {
     $sql .= " WHERE " . implode(" AND ", $where_clauses);
 }
 
-$sql .= " ORDER BY $sort_col ASC";
+$sql .= " GROUP BY e.EOInumber ORDER BY e.$sort_col ASC";
 
 $eois = [];
 $query_error = "";
@@ -376,7 +382,7 @@ mysqli_close($conn);
                   <td><?php echo htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8'); ?></td>
                   <td><?php echo htmlspecialchars($row['phone'], ENT_QUOTES, 'UTF-8'); ?></td>
                   <td><?php echo htmlspecialchars($row['state'], ENT_QUOTES, 'UTF-8'); ?></td>
-                  <td><?php echo htmlspecialchars($row['skills'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?php echo htmlspecialchars($row['skills'] !== '' ? $row['skills'] : 'None', ENT_QUOTES, 'UTF-8'); ?></td>
                   <td>
                     <span class="status-badge <?php echo $status_class; ?>">
                       <?php echo htmlspecialchars($status_val, ENT_QUOTES, 'UTF-8'); ?>
