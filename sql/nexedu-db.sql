@@ -44,9 +44,9 @@ CREATE TABLE `about` (
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
 (1, '106217835', 'Anh Vu Pham', 'This website is powered by coffee and existential dread.', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
-(4, '10691366', 'Nguyen Cao Minh Tat', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
+(4, '106991366', 'Nguyen Cao Minh Tat', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
 (5, '106638368', 'Ho Kim Hoan Nguyen', 'Bad days build better days.', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
-(6, '106913272', 'Anh Quan Nguyen', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
+(6, '106913272', 'Anh Quan Nguyen', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accessibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
 
 -- --------------------------------------------------------
 
@@ -112,6 +112,19 @@ CREATE TABLE `eoi_skills` (
   `EOInumber` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `eoi_skills`
+--
+
+INSERT INTO `eoi_skills` (`EOInumber`, `skill_id`) VALUES
+(1, 1),
+(1, 2),
+(2, 2),
+(2, 3),
+(2, 4),
+(3, 1),
+(3, 3);
 
 -- --------------------------------------------------------
 
@@ -203,11 +216,11 @@ CREATE TABLE `member_contributions` (
 --
 
 INSERT INTO `member_contributions` (`contribution_id`, `member_id`, `project_part`, `role`, `work_description`) VALUES
-(1, 1, 'Part 1', 'Backend Developer', 'Implemented database connectivity, settings.php, and security guards.'),
+(1, 1, 'Part 1', 'Master Layout & System Architecture', 'Developed index.html, shared CSS styling, responsive layout, and site-wide navigation structure.'),
 (2, 4, 'Part 1', 'Team Visuals & Jira Scrum Master', 'Developed about.html with nested lists, a team portrait under 300KB, and a table with hover effects.'),
 (3, 5, 'Part 1', 'Information Architecture & Semantic Expert', 'Developed jobs.html using semantic HTML5, headings, ordered and unordered lists, sections, and a right-aligned aside box. Reviewed HTML and CSS syntax'),
 (4, 6, 'Part 1', 'Form Logic & Accessibility Lead', 'Developed apply.html using Flexbox, HTML5 form validation, required fields, fieldsets, legends, input labels, and keyboard accessibility'),
-(8, 1, 'Part 2', 'Team Lead', 'Coordinated project architecture and sprint tracking on Jira.'),
+(8, 1, 'Part 2', 'Team Lead & Backend Developer', 'Coordinated project architecture and sprint tracking on Jira; implemented database connectivity, settings.php, and security guards.'),
 (9, 4, 'Part 2', 'Dynamic about & Contribution DB', 'Seed the about table with member information and load member profile dynamically into about.php'),
 (10, 5, 'Part 2', 'Dynamic Job Catalog Rendering', 'Assigned NEX-203: Load job information from MySQL into jobs.php, display job cards dynamically, and preserve the existing page layout'),
 (11, 6, 'Part 2', 'EOI Processing & Server-Side Validation', 'Assigned NEX-201 and NEX-202: Create the eoi table when needed, block direct GET access to process_eoi.php, validate submitted form data, and save valid applications');
@@ -275,7 +288,8 @@ ALTER TABLE `departments`
 -- Indexes for table `eoi`
 --
 ALTER TABLE `eoi`
-  ADD PRIMARY KEY (`EOInumber`);
+  ADD PRIMARY KEY (`EOInumber`),
+  ADD KEY `job_ref` (`job_ref`);
 
 --
 -- Indexes for table `eoi_skills`
@@ -371,29 +385,35 @@ ALTER TABLE `users`
 --
 
 --
+-- Constraints for table `eoi`
+--
+ALTER TABLE `eoi`
+  ADD CONSTRAINT `eoi_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON UPDATE CASCADE ON DELETE RESTRICT;
+
+--
 -- Constraints for table `eoi_skills`
 --
 ALTER TABLE `eoi_skills`
-  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
-  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
+  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `jobs`
 --
 ALTER TABLE `jobs`
-  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`);
+  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `job_requirements`
 --
 ALTER TABLE `job_requirements`
-  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`);
+  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `member_contributions`
 --
 ALTER TABLE `member_contributions`
-  ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`);
+  ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

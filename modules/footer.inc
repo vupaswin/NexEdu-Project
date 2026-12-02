@@ -2,7 +2,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>NexEdu Technologies</h4>
+          <h2>NexEdu Technologies</h2>
           <p>
             Engineering the Future of Human Learning through resilient educational technologies, uncompromising
             accessibility standards, and ethical digital research.
@@ -10,7 +10,7 @@
         </div>
 
         <div>
-          <h4>Navigation</h4>
+          <h2>Navigation</h2>
           <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="jobs.php">Careers &amp; Open Roles</a></li>
@@ -20,7 +20,7 @@
         </div>
 
         <div>
-          <h4>Academic &amp; Project</h4>
+          <h2>Academic &amp; Project</h2>
           <ul>
             <li><a href="https://nextgentechx.atlassian.net/jira/software/projects/NEX/summary" target="_blank" rel="noopener noreferrer">Jira Project Board</a></li>
             <li><a href="https://github.com/vupaswin/NexEdu-Project" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
@@ -29,7 +29,7 @@
         </div>
 
         <div>
-          <h4>Asia-Pacific &amp; Global Hubs</h4>
+          <h2>Asia-Pacific &amp; Global Hubs</h2>
           <p>
             Can Tho Innovation Campus<br>
             Ninh Kieu District, Can Tho City, Vietnam<br>
