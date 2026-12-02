@@ -69,7 +69,7 @@ CREATE TABLE `departments` (
 --
 
 INSERT INTO `departments` (`department_id`, `department_name`, `reports_to`) VALUES
-(1, 'Engineering • Cloud Platform \r\n', 'Principal Cloud Architect'),
+(1, 'Engineering • Cloud Platform', 'Principal Cloud Architect'),
 (2, 'Design & Product', 'Design Team Lead'),
 (3, 'AI & Data Science', 'Lead AI Architect');
 
