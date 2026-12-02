@@ -20,10 +20,6 @@ include('modules/nav.inc');
       </p>
     </div>
 
-    <?php
-    $selected_job = isset($_GET['job']) ? htmlspecialchars(trim($_GET['job'])) : '';
-    ?>
-
     <!-- Changed to process_eoi.php -->
     <form method="post" action="process_eoi.php" class="card" novalidate>
 
@@ -39,13 +35,11 @@ include('modules/nav.inc');
             type="text"
             id="job_ref"
             name="job_ref"
-            value="<?php echo $selected_job; ?>"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
             value="<?= htmlspecialchars($jobRefPrefill, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="5"
             placeholder="e.g. ED101"
-            <?php if ($selected_job !== '') echo 'readonly'; ?>
             required
           >
         </div>
@@ -124,7 +118,7 @@ include('modules/nav.inc');
               type="tel"
               id="phone"
               name="phone"
-              pattern="([0-9]{8,12})"
+              pattern="([0-9 ]{8,12})"
               title="Enter 8 to 12 digits or spaces"
               placeholder="0412 345 678"
               required
@@ -190,19 +184,17 @@ include('modules/nav.inc');
 
           <div class="form-group">
             <label for="state">
-              State / Territory * <span class="hint">(Australian jurisdiction)</span>
+              province/ City Code * <span class="hint">(Australian jurisdiction)</span>
             </label>
-            <select id="state" name="state" required>
-              <option value="" disabled selected>Select State...</option>
-              <option value="VIC">VIC - Victoria</option>
-              <option value="NSW">NSW - New South Wales</option>
-              <option value="QLD">QLD - Queensland</option>
-              <option value="NT">NT - Northern Territory</option>
-              <option value="WA">WA - Western Australia</option>
-              <option value="SA">SA - South Australia</option>
-              <option value="TAS">TAS - Tasmania</option>
-              <option value="ACT">ACT - Australian Capital Territory</option>
-            </select>
+            <input
+              type="text"
+              id="state"
+              name="state"
+              maxlength="3"
+              pattern="[A-Z]{3}"
+              required
+              placeholder="e.g. CT, HCM, HN"
+            >
           </div>
 
           <div class="form-group">
