@@ -26,7 +26,7 @@
     </section>
 
     <!-- Search & Filter Box -->
-    <section class="container search-section">
+    <div class="container search-section">
       <form method="get" action="jobs.php" class="card">
         <div class="form-row">
           <div class="form-group">
@@ -56,7 +56,7 @@
           </div>
         </div>
       </form>
-    </section>
+    </div>
 
     <!-- Core Workplace Culture Values -->
     <section class="container">
