@@ -57,7 +57,13 @@ if (!preg_match('/^[0-9]{8,12}$/',$phone)){
 $gender=$_POST['gender'] ?? '';
 
 $state=$_POST['state'] ?? '';
-$allowed_states=['CT','HCM','HN'];
+$allowed_states = [
+    'TQ','LC','TN','PT','BN','HY','HP',
+    'NB','QT','DN','QNG','GL','KH','LD',
+    'DL','HCM','DNA','TNH','CT','VL','DT',
+    'AG','CM','HN','HUE','LCH','DB','SL',
+    'LS','QN','TH','NA','HT','CB'
+];
 if (!in_array($state, $allowed_states,true)){
     $errors[]="please select a valid state/territory.";
 }

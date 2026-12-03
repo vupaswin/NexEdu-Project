@@ -177,7 +177,7 @@ include('modules/nav.inc');
               id="suburb"
               name="suburb"
               maxlength="40"
-              placeholder="e.g. Hawthorn"
+              placeholder="e.g. My An"
               required
             >
           </div>
