@@ -219,7 +219,7 @@ include ('modules/nav.inc');
 
     <!-- Inline CSS Requirement: One intentional inline style on about.html -->
     <div class="card" style="border-bottom: 4px solid #0071e3;">
-      <h4>Collaboration &amp; Code Quality Standards</h4>
+      <h2>Collaboration &amp; Code Quality Standards</h2>
       <p>
         Our team enforces strict code review benchmarks, semantic HTML5 structure, accessible keyboard navigation, and clean CSS styling across all platforms.
       </p>
