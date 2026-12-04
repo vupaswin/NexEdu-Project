@@ -149,13 +149,15 @@ if (!array_key_exists($location, $location_map)) {
         $param_values  = [];
 
         if ($keyword !== "") {
-            $like_kw         = "%" . $keyword . "%";
+            // Escape SQL LIKE wildcards (% and _) so they are treated as literal characters
+            $escaped_keyword = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $keyword);
+            $search_term = '%' . $escaped_keyword . '%';
             $where_clauses[] = "(j.job_title LIKE ? OR d.department_name LIKE ? OR j.job_ref LIKE ? OR j.overview LIKE ?)";
             $param_types    .= "ssss";
-            $param_values[]  = $like_kw;
-            $param_values[]  = $like_kw;
-            $param_values[]  = $like_kw;
-            $param_values[]  = $like_kw;
+            $param_values[]  = $search_term;
+            $param_values[]  = $search_term;
+            $param_values[]  = $search_term;
+            $param_values[]  = $search_term;
         }
 
         if ($category !== "") {
