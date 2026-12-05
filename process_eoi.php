@@ -7,47 +7,49 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 
-    function sanitizes(string $value): string
-    {
-        return htmlspecialchars(
-            trim(stripslashes($value)),
-            ENT_QUOTES,
-            'UTF-8'
-        );
-    }
+function cleanInput(string $value): string
+{
+    return trim(stripslashes($value));
+}
+
+function sanitizes(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
 
 $errors=[];
-$job_ref=sanitizes($_POST['job_ref'] ?? '');
+$job_ref=cleanInput($_POST['job_ref'] ?? '');
 if (!preg_match('/^[A-Z]{2}[0-9]{3}$/',$job_ref)){
     $errors[] = 'Job reference must be 2 uppercase letters followed by 3 digits.';
 }
 
-$first_name=sanitizes($_POST['first_name'] ?? '');
+$first_name=cleanInput($_POST['first_name'] ?? '');
 if (!preg_match('/^[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]{1,20}$/u',$first_name)){
     $errors[]= 'The first name segment must only contain letters and 20 maximum.';
 }
 
-$last_name=sanitizes($_POST['last_name'] ?? '');
+$last_name=cleanInput($_POST['last_name'] ?? '');
 if (!preg_match('/^[a-zA-ZÀ-ÖØ-öø-ÿĀ-ỹ\s]{1,20}$/u',$last_name)){
     $errors[]= 'The last name segment must only contain letters and 20 maximum.';
 }
 
-$address=sanitizes($_POST['address'] ?? '');
+$address=cleanInput($_POST['address'] ?? '');
 
-$suburb=sanitizes($_POST['suburb'] ?? '');
+$suburb=cleanInput($_POST['suburb'] ?? '');
 
-$postcode=sanitizes($_POST['postcode'] ?? '');
+$postcode=cleanInput($_POST['postcode'] ?? '');
 if (!preg_match('/^[0-9]{4}$/',$postcode)){
     $errors[]='Post code only contains 4 digits without any word.';
 }
 
-$other_skills=sanitizes($_POST['other_skills'] ?? '');
+$other_skills=cleanInput($_POST['other_skills'] ?? '');
 
 $dob=$_POST['dob'] ?? '';
 
-$email=sanitizes($_POST['email'] ?? '');
+$email=cleanInput($_POST['email'] ?? '');
 
-$phone=sanitizes($_POST['phone'] ?? '');
+$phone=cleanInput($_POST['phone'] ?? '');
+$phone=str_replace(' ','',$phone);
 if (!preg_match('/^[0-9]{8,12}$/',$phone)){
     $errors[]='Phone number only contains from 8 to 12 digits.';
 }
@@ -55,7 +57,13 @@ if (!preg_match('/^[0-9]{8,12}$/',$phone)){
 $gender=$_POST['gender'] ?? '';
 
 $state=$_POST['state'] ?? '';
-$allowed_states=['VIC', 'NSW', 'QLD', 'NT', 'WA', 'SA', 'TAS', 'ACT'];
+$allowed_states = [
+    'TQ','LC','TN','PT','BN','HY','HP',
+    'NB','QT','DN','QNG','GL','KH','LD',
+    'DL','HCM','DNA','TNH','CT','VL','DT',
+    'AG','CM','HN','HUE','LCH','DB','SL',
+    'LS','QN','TH','NA','HT','CB'
+];
 if (!in_array($state, $allowed_states,true)){
     $errors[]="please select a valid state/territory.";
 }
@@ -80,12 +88,12 @@ if (!in_array($gender, $allowed_genders, true)) {
     $errors[] = 'Please select a valid gender option.';
 }
 
-if ($address === '') {
-    $errors[] = 'Street address is required.';
+if ($address === '' || mb_strlen($address)>40) {
+    $errors[] = 'Street address is required, it must contain less than 40 characters.';
 }
 
-if ($suburb === '') {
-    $errors[] = 'Suburb is required.';
+if ($suburb === ''|| mb_strlen($suburb)>40) {
+    $errors[] = 'Suburb is required, it must contain less than 40 characters.';
 }
 
 $allowed_skills = [
@@ -116,21 +124,51 @@ if ($skills === []) {
     $errors[] = 'Please select at least one skill.';
 }
 
-if (!empty($errors)){
+require_once __DIR__ . '/settings.php';
 
-    echo '<h1>Please fix these issues</h1>';
-    echo '<ul>';
+if (preg_match('/^[A-Z]{2}[0-9]{3}$/', $job_ref)) {
+    $jobCheck = $conn->prepare(
+        'SELECT job_ref FROM jobs WHERE job_ref = ?'
+    );
 
-    foreach ($errors as $error) {
-        echo '<li>' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</li>';
+    if (!$jobCheck) {
+        die('Could not check the job reference.');
     }
 
-    echo '</ul>';
-    echo '<p><a href="apply.php">Return to the application form</a></p>';
+    $jobCheck->bind_param('s', $job_ref);
+    $jobCheck->execute();
+    $jobCheck->store_result();
+
+    if ($jobCheck->num_rows === 0) {
+        $errors[] = 'That job reference does not exist. Please choose an available job.';
+    }
+
+    $jobCheck->close();
+}
+
+if (!empty($errors)) {
+    include __DIR__ . '/modules/header.inc';
+    include __DIR__ . '/modules/nav.inc';
+    ?>
+    <main id="main-content" class="container">
+        <h1>Please fix these issues</h1>
+        <ul>
+            <?php foreach ($errors as $error): ?>
+                <li><?= sanitizes($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+        <p><a href="apply.php">Return to the application form</a></p>
+    </main>
+    <?php
+    include __DIR__ . '/modules/footer.inc';
+    ?>
+    </body>
+    </html>
+    <?php
     exit;
 }
 
-require_once ('settings.php');
+mysqli_begin_transaction($conn);
 
 $sql = 'INSERT INTO eoi (
     job_ref, first_name, last_name, dob, gender, address, suburb, state,
@@ -140,6 +178,7 @@ $sql = 'INSERT INTO eoi (
 $stmt=$conn -> prepare($sql);
 
 if (!$stmt){
+    mysqli_rollback($conn);
     die('Cannot prepare the application insert.');
 }
 
@@ -160,6 +199,7 @@ $stmt->bind_param(
 );
 
 if (!$stmt->execute()) {
+    mysqli_rollback($conn);
     $stmt->close();
     die('Could not save the application. Please try again later.');
 }
@@ -172,6 +212,7 @@ $link_skill = $conn->prepare(
 );
 
 if (!$link_skill) {
+    mysqli_rollback($conn);
     die('Could not prepare skill links.');
 }
 
@@ -184,9 +225,12 @@ foreach ($skills as $skill_name) {
         if (!$link_skill->execute() || $link_skill->affected_rows !== 1) {
         $link_skill->close();
         $stmt->close();
+        mysqli_rollback($conn);
         die('Could not save a selected skill.');
 }
 }
+
+mysqli_commit($conn);
 
 $link_skill->close();
 
@@ -200,3 +244,5 @@ $stmt->close();
         <p><a href="apply.php">Return to the application form</a></p>
     </main>
 <?php include('modules/footer.inc'); ?>
+</body>
+</html>
