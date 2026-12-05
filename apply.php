@@ -21,7 +21,7 @@ if (is_string($queryJob) && preg_match('/^[A-Z]{2}[0-9]{3}$/', $queryJob)) {
 
 $jobRefValue = $old['job_ref'] ?? $jobRefPrefill;
 
-$oldskills=$old['skills'] ?? [];
+$oldskills=$old['skills'] ?? [] ? $old['skills'] : [];
 
 if (!is_array($oldskills)){
   $oldskills=[];
@@ -68,7 +68,7 @@ include('modules/nav.inc');
             name="job_ref"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
-            value="<?= h($old['job_ref'] ?? $jobRefPrefill) ?>"
+            value="<?= h($old['job_ref'] ?? h($jobRefPrefill)) ?>"
             maxlength="5"
             placeholder="e.g. ED101"
             required
@@ -273,7 +273,7 @@ include('modules/nav.inc');
 
           <label class="choice-label" for="skill_css3">
             <input type="checkbox" id="skill_css3" name="skills[]" value="CSS3 Grid/Flexbox"
-            <?= in_array('CSS3 Grid/Flexbox',$oldskills,true)? 'checked':'' ?> > CSS3 Grid / Flexbox Layouts
+            <?= in_array('CSS3 Grid/Flexbox',$oldskills,true)? 'checked':'' ?> > > CSS3 Grid / Flexbox Layouts
           </label>
 
           <label class="choice-label" for="skill_wcag">
