@@ -234,7 +234,7 @@ include('modules/nav.inc');
               id="state"
               name="state"
               maxlength="3"
-              pattern="[A-Z]{3}"
+              pattern="[A-Z]{2,3}"
               required
               placeholder="e.g. CT, HCM, HN"
               value="<?= h($old['state'] ?? '') ?>"

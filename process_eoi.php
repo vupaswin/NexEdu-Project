@@ -187,6 +187,33 @@ if (!empty($errors)) {
     exit;
 }
 
+$createEoiSql = "
+CREATE TABLE IF NOT EXISTS eoi (
+    EOInumber INT NOT NULL AUTO_INCREMENT,
+    job_ref VARCHAR(5) NOT NULL,
+    first_name VARCHAR(20) NOT NULL,
+    last_name VARCHAR(20) NOT NULL,
+    dob DATE NOT NULL,
+    gender VARCHAR(20) NOT NULL,
+    address VARCHAR(40) NOT NULL,
+    suburb VARCHAR(40) NOT NULL,
+    state VARCHAR(3) NOT NULL,
+    postcode VARCHAR(4) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(15) NOT NULL,
+    other_skills TEXT DEFAULT NULL,
+    status ENUM('New', 'Current', 'Final') DEFAULT 'New',
+    eoi_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (EOInumber),
+    CONSTRAINT fk_eoi_job
+        FOREIGN KEY (job_ref) REFERENCES jobs(job_ref)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+";
+
+if (!$conn->query($createEoiSql)) {
+    die('Could not prepare the application table.');
+}
+
 mysqli_begin_transaction($conn);
 
 $sql = 'INSERT INTO eoi (

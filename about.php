@@ -6,8 +6,7 @@ $sql = "
         a.member_id,
         a.student_id,
         a.full_name,
-        a.quote,
-        a.quote_vi,
+        
         a.dream_role,
         a.coding_snack,
         a.hometown,
@@ -16,7 +15,10 @@ $sql = "
         p1.work_description AS part1_work,
 
         p2.role AS part2_role,
-        p2.work_description AS part2_work
+        p2.work_description AS part2_work,
+        
+        q_en.quote_text AS quote,
+        q_vi.quote_text AS quote_vi
 
     FROM about AS a
 
@@ -28,12 +30,24 @@ $sql = "
         ON a.member_id = p2.member_id
         AND p2.project_part = 'Part 2'
 
-    ORDER BY a.member_id ASC
+    
+
+    LEFT JOIN member_quotes AS q_en
+        ON a.member_id = q_en.member_id
+        AND q_en.language_code = 'en'
+    
+    LEFT JOIN member_quotes AS q_vi
+        ON a.member_id = q_vi.member_id
+        AND q_vi.language_code = 'vi'
+    
+    ORDER BY a.member_id ASC;
 ";
+
 
 $result = mysqli_query($conn, $sql);
 if (!$result) {
   die("Cannot load members");
+ 
 }
 include ('modules/header.inc'); 
 include ('modules/nav.inc');

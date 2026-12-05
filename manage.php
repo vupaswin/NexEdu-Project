@@ -12,17 +12,51 @@ mysqli_set_charset($conn, "utf8mb4");
 
 $success_msg = "";
 $error_msg   = "";
+$pending_delete_job_ref = "";
+$pending_delete_count   = 0;
 
-// NEX-302: Handle POST mutations (Delete by Job Reference & Update EOI Status)
+// NEX-302 & NEX-155: Handle POST mutations (Delete by Job Reference with Confirmation & Update EOI Status)
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $action = $_POST['action'] ?? '';
 
-    // Query 4: Delete all EOIs for a specified Job Reference
-    if ($action === 'delete_by_job_ref') {
+    // NEX-155 (Step 1): Validate Job Reference & check matching count to trigger caution pop-up
+    if ($action === 'request_delete_by_job_ref') {
         $del_job_ref = isset($_POST['delete_job_ref']) ? strtoupper(trim($_POST['delete_job_ref'])) : "";
 
-        if ($del_job_ref === "" || !preg_match('/^[A-Z0-9]{1,5}$/', $del_job_ref)) {
-            $error_msg = "Please enter a valid Job Reference (1 to 5 letters/digits, e.g. ED101).";
+        if ($del_job_ref === "" || !preg_match('/^[A-Z]{2}[0-9]{3}$/', $del_job_ref)) {
+            $error_msg = "Please enter a valid Job Reference (2 uppercase letters followed by 3 digits, e.g. ED101 or UX204).";
+        } else {
+            $count_stmt = mysqli_prepare($conn, "SELECT COUNT(*) AS match_count FROM eoi WHERE job_ref = ?");
+            if ($count_stmt) {
+                mysqli_stmt_bind_param($count_stmt, "s", $del_job_ref);
+                if (mysqli_stmt_execute($count_stmt)) {
+                    $count_res = mysqli_stmt_get_result($count_stmt);
+                    $count_row = mysqli_fetch_assoc($count_res);
+                    $match_count = (int) ($count_row['match_count'] ?? 0);
+                    mysqli_free_result($count_res);
+
+                    if ($match_count > 0) {
+                        $pending_delete_job_ref = $del_job_ref;
+                        $pending_delete_count   = $match_count;
+                    } else {
+                        $success_msg = "No EOI records found for Job Reference $del_job_ref (0 deleted).";
+                    }
+                } else {
+                    $error_msg = "Failed to check EOI records for Job Reference $del_job_ref. Please try again.";
+                }
+                mysqli_stmt_close($count_stmt);
+            } else {
+                $error_msg = "Unable to prepare count statement.";
+            }
+        }
+    }
+
+    // NEX-155 (Step 2 / Query 4): Confirmed deletion of all EOIs for a specified Job Reference
+    if ($action === 'confirm_delete_by_job_ref') {
+        $del_job_ref = isset($_POST['delete_job_ref']) ? strtoupper(trim($_POST['delete_job_ref'])) : "";
+
+        if ($del_job_ref === "" || !preg_match('/^[A-Z]{2}[0-9]{3}$/', $del_job_ref)) {
+            $error_msg = "Please enter a valid Job Reference (2 uppercase letters followed by 3 digits, e.g. ED101 or UX204).";
         } else {
             $del_stmt = mysqli_prepare($conn, "DELETE FROM eoi WHERE job_ref = ?");
             if ($del_stmt) {
@@ -274,18 +308,20 @@ mysqli_close($conn);
       </div>
     </section>
 
-    <!-- NEX-302 (Query 4): Delete all EOIs by Job Reference -->
+    <!-- NEX-302 & NEX-155 (Query 4): Delete all EOIs by Job Reference -->
     <section class="card" aria-labelledby="delete-heading">
       <h2 id="delete-heading">Delete Applications by Job Reference</h2>
       <p>Remove all obsolete EOI records matching a specific Job Reference number.</p>
       <form method="post" action="manage.php" class="form-row">
-        <input type="hidden" name="action" value="delete_by_job_ref">
+        <input type="hidden" name="action" value="request_delete_by_job_ref">
         <div class="form-group">
           <label for="delete_job_ref">Job Reference to Delete *</label>
           <input
             type="text"
             id="delete_job_ref"
             name="delete_job_ref"
+            pattern="[A-Z]{2}\d{3}"
+            title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
             maxlength="5"
             placeholder="e.g. ED101"
             required
@@ -410,6 +446,30 @@ mysqli_close($conn);
         </div>
       <?php endif; ?>
     </section>
+
+    <?php if ($pending_delete_job_ref !== ""): ?>
+      <!-- NEX-149 / NEX-155: Pure HTML/CSS Caution Confirmation Pop-up (Zero JavaScript) -->
+      <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="caution-modal-title">
+        <div class="modal-dialog">
+          <span class="modal-badge">Caution</span>
+          <h2 id="caution-modal-title" class="modal-title">Confirm Permanent Deletion</h2>
+          <p class="modal-body">
+            Are you sure you want to permanently delete
+            <strong><?php echo $pending_delete_count; ?></strong> EOI record(s) for Job Reference
+            <strong><?php echo htmlspecialchars($pending_delete_job_ref, ENT_QUOTES, 'UTF-8'); ?></strong>?
+            This action cannot be undone.
+          </p>
+          <div class="modal-actions">
+            <a href="manage.php" class="btn btn-outline">Cancel</a>
+            <form method="post" action="manage.php">
+              <input type="hidden" name="action" value="confirm_delete_by_job_ref">
+              <input type="hidden" name="delete_job_ref" value="<?php echo htmlspecialchars($pending_delete_job_ref, ENT_QUOTES, 'UTF-8'); ?>">
+              <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <?php endif; ?>
   </main>
 
 <?php include("modules/footer.inc"); ?>
