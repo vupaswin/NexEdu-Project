@@ -1,9 +1,30 @@
 <?php
+
+session_start();
+
 $jobRefPrefill = '';
 $queryJob = $_GET['job'] ?? '';
 
+$applyErrors = $_SESSION['apply_errors'] ?? [];
+$old = $_SESSION['apply_old'] ?? [];
+
+unset($_SESSION['apply_errors'], $_SESSION['apply_old']);
+
+function h(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
 if (is_string($queryJob) && preg_match('/^[A-Z]{2}[0-9]{3}$/', $queryJob)) {
     $jobRefPrefill = $queryJob;
+}
+
+$jobRefValue = $old['job_ref'] ?? $jobRefPrefill;
+
+$oldskills=$old['skills'] ?? [] ? $old['skills'] : [];
+
+if (!is_array($oldskills)){
+  $oldskills=[];
 }
 
 include('modules/header.inc');
@@ -12,6 +33,16 @@ include('modules/nav.inc');
 
   <!-- 2. MAIN CONTENT AREA (APPLICATION FORM) -->
   <main id="main-content" class="container">
+    <?php if (!empty($applyErrors)): ?>
+      <div class="card" role="alert">
+        <h2>Please fix these issues</h2>
+        <ol>
+            <?php foreach ($applyErrors as $error): ?>
+                <li><?= h($error) ?></li>
+            <?php endforeach; ?>
+            </ol>
+      </div>
+    <?php endif; ?>
 
     <div class="section-header">
       <h1>Candidate Application Form</h1>
@@ -37,7 +68,7 @@ include('modules/nav.inc');
             name="job_ref"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
-            value="<?= htmlspecialchars($jobRefPrefill, ENT_QUOTES, 'UTF-8') ?>"
+            value="<?= h($old['job_ref'] ?? h($jobRefPrefill)) ?>"
             maxlength="5"
             placeholder="e.g. ED101"
             required
@@ -63,7 +94,8 @@ include('modules/nav.inc');
               title="Alphabet characters only (up to 20 characters)"
               placeholder="e.g. Alexander"
               required
-            >
+              value="<?= h($old['first_name'] ?? '') ?>"
+          >
           </div>
 
           <div class="form-group">
@@ -79,6 +111,7 @@ include('modules/nav.inc');
               title="Alphabet characters only (up to 20 characters)"
               placeholder="e.g. Mercer"
               required
+              value="<?= h($old['last_name'] ?? '') ?>"
             >
           </div>
         </div>
@@ -92,7 +125,9 @@ include('modules/nav.inc');
             type="date" 
             id="dob" 
             name="dob" 
-            required>
+            required
+            value="<?= h($old['dob'] ?? '') ?>"
+            >
           </div>
 
           <div class="form-group">
@@ -105,6 +140,7 @@ include('modules/nav.inc');
               name="email"
               placeholder="alexander.mercer@example.com"
               required
+              value="<?= h($old['email'] ?? '') ?>"
             >
           </div>
         </div>
@@ -122,6 +158,7 @@ include('modules/nav.inc');
               title="Enter 8 to 12 digits or spaces"
               placeholder="0412 345 678"
               required
+              value="<?=h($old['phone'] ?? '')?>"
             >
           </div>
 
@@ -130,19 +167,23 @@ include('modules/nav.inc');
             <fieldset>
               <legend>Gender Identity *</legend>
               <label class="choice-label" for="gender_male">
-                <input type="radio" id="gender_male" name="gender" value="Male" required> Male
+                <input type="radio" id="gender_male" name="gender" value="Male" required
+                <?= (($old['gender'] ?? '') === 'Male') ? 'checked' : '' ?>> Male
               </label>
 
               <label class="choice-label" for="gender_female">
-                <input type="radio" id="gender_female" name="gender" value="Female" required> Female
+                <input type="radio" id="gender_female" name="gender" value="Female" required
+                <?= (($old['gender'] ?? '') === 'Female') ? 'checked' : '' ?>> Female
               </label>
 
               <label class="choice-label" for="non_binary">
-                <input type="radio" id="non_binary" name="gender" value="non-binary" required> Non-binary
+                <input type="radio" id="non_binary" name="gender" value="non-binary" required
+                <?= (($old['gender'] ?? '') === 'non-binary') ? 'checked' : '' ?>> Non-binary
               </label>
 
               <label class="choice-label" for="gender_other">
-                <input type="radio" id="gender_other" name="gender" value="Prefer not to say" required> Prefer not to say
+                <input type="radio" id="gender_other" name="gender" value="Prefer not to say" required
+                <?= (($old['gender'] ?? '') === 'Prefer not to say') ? 'checked' : '' ?>> Prefer not to say
               </label>
             </fieldset>
           </div>
@@ -164,6 +205,7 @@ include('modules/nav.inc');
             maxlength="40"
             placeholder="e.g. 42 Innovation Way, Apartment 3B"
             required
+            value="<?= h($old['address'] ?? '') ?>"
           >
         </div>
 
@@ -179,6 +221,7 @@ include('modules/nav.inc');
               maxlength="40"
               placeholder="e.g. My An"
               required
+              value="<?= h($old['suburb'] ?? '') ?>"
             >
           </div>
 
@@ -194,6 +237,7 @@ include('modules/nav.inc');
               pattern="[A-Z]{3}"
               required
               placeholder="e.g. CT, HCM, HN"
+              value="<?= h($old['state'] ?? '') ?>"
             >
           </div>
 
@@ -210,6 +254,7 @@ include('modules/nav.inc');
               maxlength="4"
               placeholder="3122"
               required
+              value="<?= h($old['postcode'] ?? '') ?>"
             >
           </div>
         </div>
@@ -222,19 +267,23 @@ include('modules/nav.inc');
         <div class="form-group">
           <p><strong>Core Competency Checkbox Group *</strong> <span class="hint">(Select all that apply)</span></p>
           <label class="choice-label" for="skill_html5">
-            <input type="checkbox" id="skill_html5" name="skills[]" value="HTML5"> HTML5 Semantic Architecture
+            <input type="checkbox" id="skill_html5" name="skills[]" value="HTML5"
+            <?= in_array('HTML5',$oldskills,true)? 'checked':'' ?> > HTML5 Semantic Architecture
           </label>
 
           <label class="choice-label" for="skill_css3">
-            <input type="checkbox" id="skill_css3" name="skills[]" value="CSS3 Grid/Flexbox"> CSS3 Grid / Flexbox Layouts
+            <input type="checkbox" id="skill_css3" name="skills[]" value="CSS3 Grid/Flexbox"
+            <?= in_array('CSS3 Grid/Flexbox',$oldskills,true)? 'checked':'' ?> > > CSS3 Grid / Flexbox Layouts
           </label>
 
           <label class="choice-label" for="skill_wcag">
-            <input type="checkbox" id="skill_wcag" name="skills[]" value="Accessibility/WCAG"> Accessibility / WCAG 2.1 AA
+            <input type="checkbox" id="skill_wcag" name="skills[]" value="Accessibility/WCAG"
+            <?= in_array('Accessibility/WCAG',$oldskills,true)? 'checked':'' ?> > Accessibility / WCAG 2.1 AA
           </label>
 
           <label class="choice-label" for="skill_uiux">
-            <input type="checkbox" id="skill_uiux" name="skills[]" value="UI/UX Research"> UI/UX Pedagogical Research
+            <input type="checkbox" id="skill_uiux" name="skills[]" value="UI/UX Research"
+            <?= in_array('UI/UX Research',$oldskills,true)? 'checked':'' ?>> UI/UX Pedagogical Research
           </label>
         </div>
 
@@ -248,7 +297,7 @@ include('modules/nav.inc');
             name="other_skills"
             rows="4"
             placeholder="Detail additional competencies (e.g. Golang, Kubernetes, Docker, Figma design systems, CPACC accessibility certification)..."
-          ></textarea>
+          ><?= h($old['other_skills'] ?? '')  ?></textarea>
         </div>
       </fieldset>
 

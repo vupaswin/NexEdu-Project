@@ -147,17 +147,36 @@ if (preg_match('/^[A-Z]{2}[0-9]{3}$/', $job_ref)) {
 }
 
 if (!empty($errors)) {
+    $_SESSION['apply_errors'] = $errors;
+    $_SESSION['apply_old'] = [
+        'job_ref' => $job_ref,
+        'first_name' => $first_name,
+        'last_name' => $last_name,
+        'dob' => $dob,
+        'email' => $email,
+        'phone' => $phone,
+        'gender' => $gender,
+        'address' => $address,
+        'suburb' => $suburb,
+        'state' => $state,
+        'postcode' => $postcode,
+        'skills' => $skills,
+        'other_skills' => $other_skills
+    ];
+
     include __DIR__ . '/modules/header.inc';
     include __DIR__ . '/modules/nav.inc';
     ?>
     <main id="main-content" class="container">
+        <div class="card" role="alert">
         <h1>Please fix these issues</h1>
-        <ul>
+        <ol>
             <?php foreach ($errors as $error): ?>
                 <li><?= sanitizes($error) ?></li>
             <?php endforeach; ?>
-        </ul>
+        </ol>
         <p><a href="apply.php">Return to the application form</a></p>
+        </div>
     </main>
     <?php
     include __DIR__ . '/modules/footer.inc';
