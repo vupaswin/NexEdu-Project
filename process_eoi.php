@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS eoi (
     eoi_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (EOInumber),
     CONSTRAINT fk_eoi_job
-        FOREIGN KEY (job_ref) REFERENCES jobs(job_ref)
+    FOREIGN KEY (job_ref) REFERENCES jobs(job_ref)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
 ";
 
@@ -285,9 +285,11 @@ $stmt->close();
 <?php include('modules/header.inc'); ?>
 <?php include('modules/nav.inc'); ?>
     <main>
-        <h1>Application received</h1>
-        <p>Your EOI number is #<?= (int) $eoi_number ?>.</p>
-        <p><a href="apply.php">Return to the application form</a></p>
+        <div class="card" role="alert">
+            <h1>Application received</h1>
+            <h2>Your EOI number is #<u><?= (int) $eoi_number ?>.</u></h2>
+            <p><a href="apply.php">Return to the application form</a></p>
+        </div>
     </main>
 <?php include('modules/footer.inc'); ?>
 </body>
