@@ -21,8 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($action === 'delete_by_job_ref') {
         $del_job_ref = isset($_POST['delete_job_ref']) ? strtoupper(trim($_POST['delete_job_ref'])) : "";
 
-        if ($del_job_ref === "" || !preg_match('/^[A-Z0-9]{1,5}$/', $del_job_ref)) {
-            $error_msg = "Please enter a valid Job Reference (1 to 5 letters/digits, e.g. ED101).";
+        if ($del_job_ref === "" || !preg_match('/^[A-Z]{2}[0-9]{3}$/', $del_job_ref)) {
+            $error_msg = "Please enter a valid Job Reference (2 uppercase letters followed by 3 digits, e.g. ED101 or UX204).";
         } else {
             $del_stmt = mysqli_prepare($conn, "DELETE FROM eoi WHERE job_ref = ?");
             if ($del_stmt) {
@@ -286,6 +286,8 @@ mysqli_close($conn);
             type="text"
             id="delete_job_ref"
             name="delete_job_ref"
+            pattern="[A-Z]{2}\d{3}"
+            title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
             maxlength="5"
             placeholder="e.g. ED101"
             required
