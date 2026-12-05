@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 01:48 PM
+-- Generation Time: Dec 05, 2026 at 10:16 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -31,8 +31,6 @@ CREATE TABLE `about` (
   `member_id` int(11) NOT NULL,
   `student_id` varchar(15) NOT NULL,
   `full_name` varchar(100) NOT NULL,
-  `quote` text NOT NULL,
-  `quote_vi` text DEFAULT NULL,
   `dream_role` varchar(255) DEFAULT NULL,
   `coding_snack` varchar(255) DEFAULT NULL,
   `hometown` varchar(100) DEFAULT NULL
@@ -42,11 +40,11 @@ CREATE TABLE `about` (
 -- Dumping data for table `about`
 --
 
-INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `quote`, `quote_vi`, `dream_role`, `coding_snack`, `hometown`) VALUES
-(1, '106217835', 'Anh Vu Pham', 'This website is powered by coffee and existential dread.', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
-(4, '106991366', 'Nguyen Cao Minh Tat', 'Do not compare the first chapter of your life to the tenth chapter of someone else.', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
-(5, '106638368', 'Ho Kim Hoan Nguyen', 'Bad days build better days.', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
-(6, '106913272', 'Anh Quan Nguyen', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.', 'Form Logic & Accessibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
+INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `dream_role`, `coding_snack`, `hometown`) VALUES
+(1, '106217835', 'Anh Vu Pham', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
+(4, '10691366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
+(5, '106638368', 'Ho Kim Hoan Nguyen', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
+(6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
 
 -- --------------------------------------------------------
 
@@ -112,19 +110,6 @@ CREATE TABLE `eoi_skills` (
   `EOInumber` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `eoi_skills`
---
-
-INSERT INTO `eoi_skills` (`EOInumber`, `skill_id`) VALUES
-(1, 1),
-(1, 2),
-(2, 2),
-(2, 3),
-(2, 4),
-(3, 1),
-(3, 3);
 
 -- --------------------------------------------------------
 
@@ -216,14 +201,41 @@ CREATE TABLE `member_contributions` (
 --
 
 INSERT INTO `member_contributions` (`contribution_id`, `member_id`, `project_part`, `role`, `work_description`) VALUES
-(1, 1, 'Part 1', 'Master Layout & System Architecture', 'Developed index.html, shared CSS styling, responsive layout, and site-wide navigation structure.'),
+(1, 1, 'Part 1', 'Backend Developer', 'Implemented database connectivity, settings.php, and security guards.'),
 (2, 4, 'Part 1', 'Team Visuals & Jira Scrum Master', 'Developed about.html with nested lists, a team portrait under 300KB, and a table with hover effects.'),
 (3, 5, 'Part 1', 'Information Architecture & Semantic Expert', 'Developed jobs.html using semantic HTML5, headings, ordered and unordered lists, sections, and a right-aligned aside box. Reviewed HTML and CSS syntax'),
 (4, 6, 'Part 1', 'Form Logic & Accessibility Lead', 'Developed apply.html using Flexbox, HTML5 form validation, required fields, fieldsets, legends, input labels, and keyboard accessibility'),
-(8, 1, 'Part 2', 'Team Lead & Backend Developer', 'Coordinated project architecture and sprint tracking on Jira; implemented database connectivity, settings.php, and security guards.'),
+(8, 1, 'Part 2', 'Team Lead', 'Coordinated project architecture and sprint tracking on Jira.'),
 (9, 4, 'Part 2', 'Dynamic about & Contribution DB', 'Seed the about table with member information and load member profile dynamically into about.php'),
 (10, 5, 'Part 2', 'Dynamic Job Catalog Rendering', 'Assigned NEX-203: Load job information from MySQL into jobs.php, display job cards dynamically, and preserve the existing page layout'),
 (11, 6, 'Part 2', 'EOI Processing & Server-Side Validation', 'Assigned NEX-201 and NEX-202: Create the eoi table when needed, block direct GET access to process_eoi.php, validate submitted form data, and save valid applications');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `member_quotes`
+--
+
+CREATE TABLE `member_quotes` (
+  `quote_id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `language_code` varchar(10) NOT NULL,
+  `quote_text` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `member_quotes`
+--
+
+INSERT INTO `member_quotes` (`quote_id`, `member_id`, `language_code`, `quote_text`) VALUES
+(1, 1, 'en', 'This website is powered by coffee and existential dread.'),
+(2, 4, 'en', 'Do not compare the first chapter of your life to the tenth chapter of someone else.'),
+(3, 5, 'en', 'Bad days build better days.'),
+(4, 6, 'en', 'You can cry, can swear, can do whatever you want if you fail. But if you give up, you are a failure.'),
+(8, 1, 'vi', 'Trang web này được vận hành bằng cà phê và sự khủng hoảng hiện sinh.'),
+(9, 4, 'vi', 'Đừng dùng chương đầu tiên của cuộc đời mình để so sánh với chương thứ mười của người khác.'),
+(10, 5, 'vi', 'Những ngày giông bão tạo nên ngày tháng tươi đẹp hơn.'),
+(11, 6, 'vi', 'Bạn có thể khóc, có thể chửi, có thể làm bất cứ thứ gì nếu thất bại. Nhưng nếu từ bỏ, thì bạn không khác gì một kẻ thất bại.');
 
 -- --------------------------------------------------------
 
@@ -288,8 +300,7 @@ ALTER TABLE `departments`
 -- Indexes for table `eoi`
 --
 ALTER TABLE `eoi`
-  ADD PRIMARY KEY (`EOInumber`),
-  ADD KEY `job_ref` (`job_ref`);
+  ADD PRIMARY KEY (`EOInumber`);
 
 --
 -- Indexes for table `eoi_skills`
@@ -321,6 +332,13 @@ ALTER TABLE `member_contributions`
   ADD UNIQUE KEY `uq_member_project_part` (`member_id`,`project_part`);
 
 --
+-- Indexes for table `member_quotes`
+--
+ALTER TABLE `member_quotes`
+  ADD PRIMARY KEY (`quote_id`),
+  ADD UNIQUE KEY `uq_member_lang` (`member_id`,`language_code`);
+
+--
 -- Indexes for table `skills`
 --
 ALTER TABLE `skills`
@@ -342,7 +360,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `about`
 --
 ALTER TABLE `about`
-  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `departments`
@@ -369,6 +387,12 @@ ALTER TABLE `member_contributions`
   MODIFY `contribution_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
+-- AUTO_INCREMENT for table `member_quotes`
+--
+ALTER TABLE `member_quotes`
+  MODIFY `quote_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
 -- AUTO_INCREMENT for table `skills`
 --
 ALTER TABLE `skills`
@@ -385,35 +409,35 @@ ALTER TABLE `users`
 --
 
 --
--- Constraints for table `eoi`
---
-ALTER TABLE `eoi`
-  ADD CONSTRAINT `eoi_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON UPDATE CASCADE ON DELETE RESTRICT;
-
---
 -- Constraints for table `eoi_skills`
 --
 ALTER TABLE `eoi_skills`
-  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
+  ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
 
 --
 -- Constraints for table `jobs`
 --
 ALTER TABLE `jobs`
-  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`);
 
 --
 -- Constraints for table `job_requirements`
 --
 ALTER TABLE `job_requirements`
-  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `job_requirements_ibfk_1` FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`);
 
 --
 -- Constraints for table `member_contributions`
 --
 ALTER TABLE `member_contributions`
-  ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`);
+
+--
+-- Constraints for table `member_quotes`
+--
+ALTER TABLE `member_quotes`
+  ADD CONSTRAINT `fk_quotes_member` FOREIGN KEY (`member_id`) REFERENCES `about` (`member_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
