@@ -65,7 +65,7 @@ $allowed_states = [
     'LS','QN','TH','NA','HT','CB'
 ];
 if (!in_array($state, $allowed_states,true)){
-    $errors[]="please select a valid state/territory.";
+    $errors[]="Please select a valid state/territory.";
 }
 
 $skills = $_POST['skills'] ?? [];
