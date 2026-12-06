@@ -44,7 +44,7 @@ INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `dream_role`, `codi
 (1, '106217835', 'Anh Vu Pham', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
 (4, '106913366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
 (5, '106638368', 'Ho Kim Hoan Nguyen', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
-(6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
+(6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accessibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
 
 -- --------------------------------------------------------
 
@@ -110,6 +110,18 @@ CREATE TABLE `eoi_skills` (
   `EOInumber` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `eoi_skills`
+--
+
+INSERT INTO `eoi_skills` (`EOInumber`, `skill_id`) VALUES
+(1, 1),
+(1, 2),
+(2, 3),
+(2, 4),
+(3, 1),
+(3, 3);
 
 -- --------------------------------------------------------
 
@@ -201,11 +213,11 @@ CREATE TABLE `member_contributions` (
 --
 
 INSERT INTO `member_contributions` (`contribution_id`, `member_id`, `project_part`, `role`, `work_description`) VALUES
-(1, 1, 'Part 1', 'Backend Developer', 'Implemented database connectivity, settings.php, and security guards.'),
+(1, 1, 'Part 1', 'Master Layout & System Architecture', 'Designed index.html, unified styles.css layout system, responsive typography, and department allocation tables.'),
 (2, 4, 'Part 1', 'Team Visuals & Jira Scrum Master', 'Developed about.html with nested lists, a team portrait under 300KB, and a table with hover effects.'),
 (3, 5, 'Part 1', 'Information Architecture & Semantic Expert', 'Developed jobs.html using semantic HTML5, headings, ordered and unordered lists, sections, and a right-aligned aside box. Reviewed HTML and CSS syntax'),
 (4, 6, 'Part 1', 'Form Logic & Accessibility Lead', 'Developed apply.html using Flexbox, HTML5 form validation, required fields, fieldsets, legends, input labels, and keyboard accessibility'),
-(8, 1, 'Part 2', 'Team Lead', 'Coordinated project architecture and sprint tracking on Jira.'),
+(8, 1, 'Part 2', 'Team Lead & HR Security Architect', 'Built shared modules/*.inc, settings.php, users table, login/logout.php, manage.php (CRUD, sorting, confirmation pop-up), and final QA.'),
 (9, 4, 'Part 2', 'Dynamic about & Contribution DB', 'Seed the about table with member information and load member profile dynamically into about.php'),
 (10, 5, 'Part 2', 'Dynamic Job Catalog Rendering', 'Assigned NEX-203: Load job information from MySQL into jobs.php, display job cards dynamically, and preserve the existing page layout'),
 (11, 6, 'Part 2', 'EOI Processing & Server-Side Validation', 'Assigned NEX-201 and NEX-202: Create the eoi table when needed, block direct GET access to process_eoi.php, validate submitted form data, and save valid applications');
@@ -412,7 +424,7 @@ ALTER TABLE `users`
 -- Constraints for table `eoi_skills`
 --
 ALTER TABLE `eoi_skills`
-  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`),
+  ADD CONSTRAINT `eoi_skills_ibfk_1` FOREIGN KEY (`EOInumber`) REFERENCES `eoi` (`EOInumber`) ON DELETE CASCADE,
   ADD CONSTRAINT `eoi_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`);
 
 --

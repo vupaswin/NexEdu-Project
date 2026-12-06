@@ -68,7 +68,7 @@ include('modules/nav.inc');
             name="job_ref"
             pattern="[A-Z]{2}\d{3}"
             title="2 uppercase letters followed by 3 digits (e.g. ED101 or UX204)"
-            value="<?= h($old['job_ref'] ?? h($jobRefPrefill)) ?>"
+            value="<?= h($jobRefValue) ?>"
             maxlength="5"
             placeholder="e.g. ED101"
             required
@@ -227,7 +227,7 @@ include('modules/nav.inc');
 
           <div class="form-group">
             <label for="state">
-              province/ City Code * <span class="hint">(Australian jurisdiction)</span>
+              Province / City Code * <span class="hint">(Vietnam province/city code, e.g. CT, HCM, HN)</span>
             </label>
             <input
               type="text"
@@ -276,7 +276,7 @@ include('modules/nav.inc');
 
           <label class="choice-label" for="skill_css3">
             <input type="checkbox" id="skill_css3" name="skills[]" value="CSS3 Grid/Flexbox"
-            <?= in_array('CSS3 Grid/Flexbox',$oldskills,true)? 'checked':'' ?> > > CSS3 Grid / Flexbox Layouts
+            <?= in_array('CSS3 Grid/Flexbox',$oldskills,true)? 'checked':'' ?> > CSS3 Grid / Flexbox Layouts
           </label>
 
           <label class="choice-label" for="skill_wcag">

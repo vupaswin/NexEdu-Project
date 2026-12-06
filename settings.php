@@ -13,4 +13,6 @@ if (!$conn) {
     // User-friendly error message if the database is down
     die("<p><span style=\"color:red;\">Database connection failed.</span> Please try again later.</p>");
 }
+
+mysqli_set_charset($conn, "utf8mb4");
 ?>
