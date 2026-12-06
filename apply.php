@@ -314,10 +314,15 @@ include('modules/nav.inc');
 
     <!-- Inline CSS Requirement: One intentional inline style on apply.html -->
     <div class="card" style="border-left: 4px solid #0071e3;">
-      <h2>Secure Application Transmission</h2>
+      <h2>Privacy &amp; Data Use Notice</h2>
       <p>
-         The information you provide will be used to assess your application for the selected position.
+        The information you provide is used strictly to evaluate your candidacy for the selected position:
       </p>
+      <ul>
+        <li><strong>Date of Birth:</strong> Used solely to verify legal working-age eligibility.</li>
+        <li><strong>Gender Identity:</strong> Collected for anonymized equal-opportunity diversity reporting (you may select <em>Prefer not to say</em>).</li>
+        <li><strong>Residential Address:</strong> Used to confirm regional eligibility, hybrid campus proximity, and official employment correspondence.</li>
+      </ul>
     </div>
 
   </main>

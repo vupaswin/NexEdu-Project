@@ -105,7 +105,7 @@
 
         <!-- Mandatory Rubric Feature: <figure> with <figcaption> (Under 300KB) -->
         <figure>
-          <img src="images/group_studying.jpg" alt="Group photo of our four team members" width="840" height="440">
+          <img src="images/group_studying.jpg" alt="Group photo of our four team members" width="1080" height="604">
           <figcaption>
             Figure 1.1: NextGen Tech Project Team (Right to Left: Anh Quan Nguyen, Anh Vu Pham, Nguyen Cao Minh Tat, and Ho Kim Hoan Nguyen) collaborating at the Can Tho cafe.
           </figcaption>
