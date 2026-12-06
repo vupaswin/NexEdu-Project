@@ -42,7 +42,7 @@ CREATE TABLE `about` (
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `dream_role`, `coding_snack`, `hometown`) VALUES
 (1, '106217835', 'Anh Vu Pham', 'Master Layout & System Architecture (index.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam'),
-(4, '10691366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
+(4, '106913366', 'Nguyen Cao Minh Tat', 'Team Visuals & Jira Scrum Master (about.html)', 'Masala Chai & Roasted Pistachios', 'Can Tho, Vietnam'),
 (5, '106638368', 'Ho Kim Hoan Nguyen', 'Information Architecture & Semantic Expert (jobs.html)', 'Sting & play Minecraft', 'Can Tho, Vietnam'),
 (6, '106913272', 'Anh Quan Nguyen', 'Form Logic & Accesibility Lead (apply.html)', 'Vietnamese Black Coffee(Cà Phê Đen)', 'Dong Thap, Vietnam');
 
