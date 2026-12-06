@@ -1,6 +1,6 @@
 /*
   filename: styles.css
-  author: Group 04 - NexEdu Innovators (Anh Vu Pham, Ho Kim Hoan Nguyen, Nguyen Cao Minh Tat, Anh Quan Nguyen)
+  author: Group 03 - NextGen Tech (Anh Vu Pham, Ho Kim Hoan Nguyen, Nguyen Cao Minh Tat, Anh Quan Nguyen)
   created: 16/10/2026
   last modified: 30/10/2026
   description: External stylesheet for NexEdu Technologies recruitment website (COS10026 Part 1).
@@ -8,7 +8,7 @@
   COS10026 Academic Integrity - Generative AI Usage Acknowledgment
   Tool: Microsoft Copilot / OpenAI ChatGPT
   Prompt: "Suggest a clean blue and white hex colour palette for an EdTech website and show how to use Flexbox for a 2-column form and float: right for a 25% width aside box."
-  Modifications: All CSS rules were simplified and written by Group 04 members using standard COS10026 Week 4 and Week 5 CSS selectors (element, class, ID, child, descendant, attribute, and pseudo-class selectors).
+  Modifications: All CSS rules were simplified and written by Group 03 members using standard COS10026 Week 4 and Week 5 CSS selectors (element, class, ID, child, descendant, attribute, and pseudo-class selectors).
 */
 
 /* ==========================================================================
@@ -714,11 +714,11 @@ label .hint {
   color: #475569;
 }
 .role {
-  display: flex;
-  grid-template-columns: 1 fr 1fr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   color: #004b99;
-  margin-bottom: 12 px;
+  margin-bottom: 12px;
 }
 
 /* ==========================================================================
@@ -1106,7 +1106,7 @@ footer li {
 /* Responsive Layout for smaller screens */
 @media screen and (max-width: 600px) {
   .role {
-    grid-template-columns: 1 fr;
-    gap: 8 px;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

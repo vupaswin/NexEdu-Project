@@ -214,6 +214,21 @@ if (!$conn->query($createEoiSql)) {
     die('Could not prepare the application table.');
 }
 
+$createEoiSkillsSql = "
+CREATE TABLE IF NOT EXISTS eoi_skills (
+    EOInumber INT NOT NULL,
+    skill_id INT NOT NULL,
+    PRIMARY KEY (EOInumber, skill_id),
+    KEY skill_id (skill_id),
+    CONSTRAINT eoi_skills_ibfk_1 FOREIGN KEY (EOInumber) REFERENCES eoi (EOInumber) ON DELETE CASCADE,
+    CONSTRAINT eoi_skills_ibfk_2 FOREIGN KEY (skill_id) REFERENCES skills (skill_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+";
+
+if (!$conn->query($createEoiSkillsSql)) {
+    die('Could not prepare the application skills table.');
+}
+
 mysqli_begin_transaction($conn);
 
 $sql = 'INSERT INTO eoi (
@@ -284,7 +299,7 @@ $stmt->close();
 ?>
 <?php include('modules/header.inc'); ?>
 <?php include('modules/nav.inc'); ?>
-    <main>
+    <main id="main-content" class="container">
         <div class="card" role="alert">
             <h1>Application received</h1>
             <h2>Your EOI number is #<u><?= (int) $eoi_number ?>.</u></h2>

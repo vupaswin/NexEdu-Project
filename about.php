@@ -1,4 +1,4 @@
-    <?php
+<?php
     include 'settings.php';
 
     $sql = "
@@ -275,7 +275,10 @@
       </div>
 
     </main>
-    <?php include('modules/footer.inc'); ?>
+    <?php
+    mysqli_close($conn);
+    include('modules/footer.inc');
+    ?>
 
 
     </body>
