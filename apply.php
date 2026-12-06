@@ -264,8 +264,11 @@ include('modules/nav.inc');
       <fieldset>
         <legend>4. Technical Competencies &amp; Experience</legend>
 
-        <div class="form-group">
-          <p><strong>Core Competency Checkbox Group *</strong> <span class="hint">(Select all that apply)</span></p>
+        <fieldset class="form-group">
+          <legend>
+            Core Competency Checkbox Group *
+            <span class="hint">(Select all that apply)</span>
+          </legend>
           <label class="choice-label" for="skill_html5">
             <input type="checkbox" id="skill_html5" name="skills[]" value="HTML5"
             <?= in_array('HTML5',$oldskills,true)? 'checked':'' ?> > HTML5 Semantic Architecture
@@ -285,7 +288,7 @@ include('modules/nav.inc');
             <input type="checkbox" id="skill_uiux" name="skills[]" value="UI/UX Research"
             <?= in_array('UI/UX Research',$oldskills,true)? 'checked':'' ?>> UI/UX Pedagogical Research
           </label>
-        </div>
+        </fieldset>
 
         <!-- The ONLY Optional Field as Mandated by Specifications -->
         <div class="form-group">
@@ -313,7 +316,7 @@ include('modules/nav.inc');
     <div class="card" style="border-left: 4px solid #0071e3;">
       <h2>Secure Application Transmission</h2>
       <p>
-         The information you provide will be used to assess your application for the selected position. Your data is safe with us.
+         The information you provide will be used to assess your application for the selected position.
       </p>
     </div>
 
